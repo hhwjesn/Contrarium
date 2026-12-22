@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Contrarium — исследуйте то, что скрыто</title><link rel="stylesheet" href="style.css"><link rel="preload" href="assets/комната-3й-экран.svg" as="image"><link rel="preload" href="assets/приближенный-комп.svg" as="image"><script src="config.js" defer></script><script src="script.js" defer></script></head>
+<body><main>
+<section id="hero" class="scene" data-length="0"><div class="stage"><div class="canvas hero">
+  <div class="hero-title"><h1>Contrarium</h1></div>
+  <div class="blinds" id="blinds"><img src="assets/жалюзи.svg" alt="" width="1436" height="683"></div>
+  <button class="hero-handle" id="handle" aria-label="Открыть жалюзи: нажмите или потяните вниз" aria-expanded="false"><img src="assets/палочка.svg" width="37" height="612" alt=""></button>
+  <header class="topbar"><nav aria-label="Основное меню"><a href="#intro">О нас</a><a href="#cases">Для кого</a><a href="#archive">Возможности</a><a href="#faq">FAQ</a></nav><button data-subscribe class="cta">Присоединиться <span>↗</span></button></header>
+  <div class="hero-caption">Присоединяйтесь к платформе конспирологов, исследуйте то, что скрыто</div><a class="scroll-link" href="#intro" aria-label="Далее">↓</a>
+</div></div></section>
+<section id="intro" class="scene" data-length="2.55"><div class="stage"><div class="canvas intro">
+  <div class="intro-lines">
+    <p>Contrarium — платформа для исследования конспирологического архива</p>
+    <p>Читайте разборы, публикуйте свои собственные теории</p>
+    <p>Находите единомышленников без информационного шума</p>
+  </div><div class="intro-progress"><span></span><i></i><i></i><i></i></div>
+</div></div></section>
+<section id="office" class="scene" data-length="1.18"><div class="stage"><div class="canvas office">
+  <img class="office-art" src="assets/комната-3й-экран.svg" width="1440" height="790" alt="Комната с компьютером" fetchpriority="high">
+  <div class="monitor" id="monitor"><img src="assets/приближенный-комп.svg" width="1440" height="800" alt="">
+    <article class="screen"><div class="screen-top"><strong>Contrarium</strong><span>Архив / О платформе</span><span class="screen-status">●</span></div>
+      <div class="screen-article"><div class="article-meta">О ПРОЕКТЕ <span>·</span> 2 мин чтения</div>
+      <h2>Устали собирать нужную информацию по кускам в сомнительных чатах и разных форумах?</h2>
+      <div class="article-rule"></div>
+      <p class="scramble">Информация об альтернативных версиях событий теряется в потоке спама или разбросана по разным источникам.</p>
+      <p class="scramble">Мы создаём платформу, где можно систематизировать материалы, сравнивать гипотезы и возвращаться к найденным источникам. Обсуждайте версии, опираясь на аргументы и факты.</p>
+      </div>
+    </article>
+  </div>
+</div></div></section>
+<section id="cases" class="scene" data-length="1.65"><div class="stage"><div class="canvas cases">
+  <div class="cases-head"><h2>Любопытство — начало исследования</h2><p>Для тех, кто ищет ответы<br>и проверяет разные версии.</p></div>
+  <div class="cards-window"><div class="cards-track" id="cards"></div></div>
+  <div class="case-nav" aria-label="Ряды карточек"><button data-row="0" aria-label="Первый ряд"></button><button data-row="1" aria-label="Второй ряд"></button><button data-row="2" aria-label="Третий ряд"></button></div><div class="case-scroll">↓ ↑</div>
+</div></div></section>
+<section id="danger" class="scene" data-length="3.1"><div class="stage"><div class="canvas evidence">
+  <div class="drawer" id="drawer"><img class="drawer-art" src="assets/ящик.svg" width="1355" height="797" alt="Архивный ящик"></div>
+  <button class="note-trigger" id="note-trigger" aria-label="Достать лист с гипотезой"></button>
+  <article class="paper paper-main" id="paper-main"><img class="note-art" src="assets/лист-в-ящике.svg" alt=""><div class="paper-copy">
+    <h2>Дамп серверов ЦЕРН</h2><p>В сеть утекли логи с одного из вспомогательных терминалов Большого адронного коллайдера. В графе «Аномалии энергопотребления» зафиксировано, что во время ночных запусков установка не потребляет энергию из энергосети Швейцарии, а наоборот — сбрасывает в неё колоссальные объёмы неизвестного излучения. Согласно гипотезе, коллайдер работает не как ускоритель, а как «насос», выкачивающий что-то из-за пределов нашего измерения.</p><small>Пример пользовательской гипотезы · не подтверждённый факт</small>
+  </div></article>
+  <article class="paper paper-next" id="paper-two"><h2>Фантомная история XX века</h2><p>Если внимательно изучить архивные фотографии, газеты и кинохронику периода с 1974 по 1984 год, можно заметить странную аномалию: мода, архитектура и технологии практически замерли, а многие события дублируют друг друга с разницей в несколько лет. Автор версии предполагает, что этот отрезок был искусственно вписан в коллективную память.</p><small>Пример пользовательской гипотезы · не подтверждённый факт</small></article>
+  <article class="paper paper-next" id="paper-three"><h2>Алгоритмическая эволюция</h2><p>Существует гипотеза, согласно которой современные генеративные модели связаны с необычными открытиями в Антарктиде. Автор предлагает искать связи между технологическими прорывами и исследованиями подлёдного озера Восток.</p><small>Пример пользовательской гипотезы · не подтверждённый факт</small></article>
+  <div id="tapes" aria-hidden="true"></div>
+</div></div></section>
+<section id="archive" class="scene" data-length="3.5"><div class="stage"><div class="canvas archive">
+  <h2>Делаем исследования<br>удобнее</h2><div class="archive-line"><span>Организуйте информацию. Сравнивайте версии.</span><span id="folder-count">01 / 05</span></div>
+  <div class="folder-shelf" id="folder-shelf" aria-label="Возможности платформы"></div><div class="shelf-edge"></div>
+  <div class="folder-nav"><button id="folder-prev" aria-label="Предыдущая папка">↑</button><button id="folder-next" aria-label="Следующая папка">↓</button></div>
+</div></div></section>
+<section id="subscribe" class="subscribe"><div><h2>Скоро откроется пространство для тех, кто задаёт важные вопросы</h2><p>Подпишитесь на обновления, чтобы первыми узнать о запуске, получить доступ к ранней версии и стать частью сообщества с первого дня.</p><button class="cta" data-subscribe>Подписаться <span>↗</span></button></div><div class="subscribe-mark" aria-hidden="true">C<span>.</span></div></section>
+<section id="faq" class="faq"><div class="faq-title"><h2>FAQ</h2><p>Часто задаваемые вопросы</p></div><div class="faq-list">
+<details><summary>Что такое Contrarium?<span></span></summary><p>Это будущая платформа для изучения конспирологических гипотез и исторических загадок. Она объединяет материалы, версии, источники и заметки в одном пространстве.</p></details>
+<details><summary>Для кого создана платформа?<span></span></summary><p>Для тех, кто интересуется альтернативными версиями событий и хочет системно изучать темы, а не искать информацию по десяткам чатов и форумов.</p></details>
+<details><summary>Можно ли публиковать свои теории?<span></span></summary><p>Да, в планах — публикация собственных гипотез с аргументами и ссылками на источники, а также обсуждение с единомышленниками.</p></details>
+<details><summary>Как будут проверяться материалы?<span></span></summary><p>Мы хотим отделять факты от предположений, сохранять ссылки на источники и давать возможность сопоставлять версии. Публикация гипотезы не означает подтверждения её достоверности.</p></details>
+<details><summary>Когда состоится запуск?<span></span></summary><p>Дата пока не объявлена. Оставьте email, чтобы получить письмо о запуске и возможном раннем доступе.</p></details>
+</div></section></main>
+<footer><div class="footer-top"><a href="#hero" class="brand">Contrarium<span>.</span></a><a href="#hero" class="up">Наверх ↑</a></div><div class="footer-mid"><p>Исследуйте то, что скрыто.</p><nav aria-label="Подвал"><a href="#intro">О нас</a><a href="#cases">Для кого</a><a href="#archive">Возможности</a><a href="#faq">FAQ</a></nav><button data-subscribe class="cta">Присоединиться ↗</button></div><div class="footer-bottom"><small>© Contrarium 2026</small><a href="privacy.html">Политика конфиденциальности</a></div></footer>
+<dialog id="email-dialog"><form id="email-form"><button type="button" class="close" aria-label="Закрыть">×</button><h2>Будьте среди первых</h2><p>Оставьте почту, чтобы узнать о запуске Contrarium.</p><input id="email" name="email" type="email" aria-label="Ваш email" placeholder="name@example.com" required autocomplete="email"><label class="consent"><input type="checkbox" name="consent" value="yes" required><span>Согласен(-на) получать новости о запуске и принимаю <a href="privacy.html" target="_blank" rel="noopener">политику конфиденциальности</a>.</span></label><input name="_gotcha" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="submit" class="cta">Отправить ↗</button><p class="form-status" role="status"></p></form></dialog>
+</body></html>
