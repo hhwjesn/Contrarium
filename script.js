@@ -9,10 +9,17 @@ const root=document.documentElement;
 const sections=$$(".scene");
 const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const viewport=()=>window.innerHeight;
-let scheduled=false, smoother=null;
-function resize(){const w=document.documentElement.clientWidth,h=viewport(),s=Math.min(w/1440,h/800); root.style.setProperty("--scale",s);root.style.setProperty("--cx",(w-1440*s)/2+"px");root.style.setProperty("--cy",(h-800*s)/2+"px");root.style.setProperty("--vh",h+"px");sections.forEach(el=>{el.style.height=h*(1+Number(el.dataset.length))+"px"});if(smoother)ScrollTrigger.refresh();requestRender();}
-function progress(el){return clamp(-el.getBoundingClientRect().top/Math.max(1,el.offsetHeight-viewport()));}
-function jump(el,p){if(smoother){smoother.scrollTo(smoother.offset(el,"top top")+Math.max(0,el.offsetHeight-viewport())*p,true);return;}window.scrollTo({top:window.scrollY+el.getBoundingClientRect().top+(el.offsetHeight-viewport())*p,behavior:reduced?"auto":"smooth"});}
+let scheduled=false, smoother=null, layout=new Map(), renderedY=NaN;
+const content=$("#smooth-content");
+function measure(){
+  const origin=content.getBoundingClientRect().top,h=viewport();
+  layout=new Map(sections.map(el=>[el,{top:el.getBoundingClientRect().top-origin,travel:Math.max(0,el.offsetHeight-h),stage:el.firstElementChild}]));
+  renderedY=NaN;
+}
+
+function resize(){const w=document.documentElement.clientWidth,h=viewport(),s=Math.min(w/1440,h/800); root.style.setProperty("--scale",s);root.style.setProperty("--cx",(w-1440*s)/2+"px");root.style.setProperty("--cy",(h-800*s)/2+"px");root.style.setProperty("--vh",h+"px");sections.forEach(el=>{el.style.height=h*(1+Number(el.dataset.length))+"px"});measure();if(smoother)ScrollTrigger.refresh();requestRender();}
+
+function jump(el,p){if(smoother){const m=layout.get(el);smoother.scrollTo(m.top+m.travel*p,true);return;}window.scrollTo({top:window.scrollY+el.getBoundingClientRect().top+(el.offsetHeight-viewport())*p,behavior:reduced?"auto":"smooth"});}
 let opened=false,press=null,skipClick=false;
 const handle=$("#handle"),blinds=$("#blinds");
 function setBlinds(open){opened=open;handle.setAttribute("aria-expanded",String(open));blinds.style.transform=open?"scaleY(.055)":"none";}
@@ -23,10 +30,12 @@ handle.addEventListener("pointercancel",()=>{press=null;skipClick=false;});
 handle.addEventListener("click",()=>{if(skipClick){skipClick=false;return;}setBlinds(!opened)});
 const intro=$("#intro"),phrases=$$(".intro-lines p");
 const chars=phrases.map(p=>{const val=p.textContent.trim();p.setAttribute("aria-label",val);p.textContent="";const arr=[];val.split(" ").forEach((word,i)=>{if(i)p.append(" ");const wrap=document.createElement("span");wrap.className="word";wrap.setAttribute("aria-hidden","true");for(const ch of Array.from(word)){const mask=document.createElement("span"),letter=document.createElement("span");mask.className="letter-mask";letter.className="letter";letter.textContent=ch;mask.append(letter);wrap.append(mask);arr.push(letter);}p.append(wrap);});return arr;});
+let introState="";
 function renderIntro(p){
   const n=phrases.length,active=Math.min(n-1,Math.floor(p*n)),f=p*n-active;
   const phase=active>0&&f<.23?"in":active<n-1&&f>.67?"out":"hold";
   const local=phase==="in"?range(f,0,.23):phase==="out"?range(f,.67,1):1;
+  const state=active+":"+phase+":"+(phase==="hold"?1:local);if(state===introState)return;introState=state;
   phrases.forEach((phrase,i)=>{
     const current=i===active;phrase.style.visibility=current?"visible":"hidden";
     phrase.setAttribute("aria-hidden",String(!current));
@@ -40,7 +49,14 @@ function renderIntro(p){
   });
 }
 const office=$("#office"),room=$(".office-art"),monitor=$("#monitor"),screen=$(".screen");
-const scrambles=$$(".scramble").map(p=>{const original=p.textContent;const real=document.createElement("span"),fake=document.createElement("span");real.className="scramble-original";real.textContent=original;fake.className="scramble-animated";fake.setAttribute("aria-hidden","true");p.replaceChildren(real,fake);return{p,original,fake}});
+const scrambles=$$(".scramble").map(p=>{
+ const original=p.textContent;const tokens=[];p.textContent="";
+ for(const text of original.split(/(\s+)/)){if(!text)continue;if(/^\s+$/.test(text)){p.append(text);continue;}
+ const word=document.createElement("span"),real=document.createElement("span"),fake=document.createElement("span");
+ word.className="scramble-token";real.className="scramble-original";real.textContent=text;fake.className="scramble-animated";fake.setAttribute("aria-hidden","true");word.append(real,fake);p.append(word);
+ tokens.push({text,fake});}
+ return{p,tokens,last:""};
+});
 const alphabet="АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШЩABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%&*+=?/[]{}";
 function scrambled(value,t){let out="",n=Math.floor(value.length*clamp(t)*1.13),step=Math.floor(t*75);for(let i=0;i<value.length;i++){const ch=value[i];if(i<n||/\s|[.,—?!:]/.test(ch))out+=ch;else out+=alphabet[(i*113+step*17+i*step*3)%alphabet.length];}return out;}
 function renderOffice(p){
@@ -49,7 +65,12 @@ function renderOffice(p){
   room.style.opacity=String(1-cross);room.style.visibility=cross===1?"hidden":"visible";
   monitor.style.visibility=cross>0?"visible":"hidden";monitor.style.opacity=String(cross);monitor.style.transform="scale("+mix(.66,1,cross)+")";
   const t=range(p,.31,.98);screen.classList.toggle("scrambling",t<1&&!reduced);
-  scrambles.forEach((s,i)=>{let v=range(t,i*.27,i*.27+.73);s.p.classList.toggle("active",t<1&&v>0&&v<1);s.fake.textContent=t>=1||reduced?"":scrambled(s.original,v)});
+  scrambles.forEach((s,i)=>{let v=range(t,i*.27,i*.27+.73);s.p.classList.toggle("active",t<1&&v>0&&v<1);
+ const step=Math.floor(v*75),key=String(step)+":"+String(t>=1||reduced);
+ if(s.last===key)return;s.last=key;let offset=0;
+ const source=s.tokens.map(o=>o.text).join(" "),value=t>=1||reduced?source:scrambled(source,step/75);
+ for(const token of s.tokens){token.fake.textContent=value.slice(offset,offset+token.text.length);offset+=token.text.length+1;}
+ });
 }
 const caseData=[["198","Неопознанные объекты в небе"],["204","Необычные атмосферные явления"],["216","Загадки архивных записей"],["231","Неизвестные сигналы"],["242","Истории тайных обществ"],["257","Необъяснимые наблюдения"],["260","Городские легенды"],["271","Потерянные свидетельства"],["282","Неразгаданные шифры"]];
 const motifs=[
@@ -65,7 +86,7 @@ const motifs=[
 const cards=$("#cards"),cases=$("#cases");
 caseData.forEach(([num,title],i)=>{if(i%3===0){const row=document.createElement("div");row.className="cards-row";cards.append(row)}const article=document.createElement("article");article.className="case-card";article.innerHTML='<div class="case-cover" aria-hidden="true"><svg viewBox="0 0 450 255" fill="none" stroke="currentColor" stroke-width="1.25">'+motifs[i]+'</svg></div><div class="case-copy"><small>Дело №'+num+'</small><h3>'+title+'</h3></div>';if(i<3){const img=new Image();img.src="assets/case-"+(i+1)+".png";img.alt="";img.width=451;img.height=205;$(".case-cover",article).replaceChildren(img);}cards.lastElementChild.append(article);});
 const caseButtons=$$(".case-nav button");caseButtons.forEach((btn,i)=>btn.addEventListener("click",()=>jump(cases,i/2)));
-function renderCases(p){const v=range(p,.04,.96);cards.style.transform="translateX("+(-2824*v)+"px)";caseButtons.forEach((btn,i)=>btn.classList.toggle("active",i===Math.round(v*2)))}
+function renderCases(p){const v=range(p,.04,.96);cards.style.transform="translate3d("+(-2824*v)+"px,0,0)";caseButtons.forEach((btn,i)=>btn.classList.toggle("active",i===Math.round(v*2)))}
 const evidence=$("#danger"),drawer=$("#drawer"),mainPaper=$("#paper-main"),paperCopy=$(".paper-copy"),note=$("#note-trigger"),p2=$("#paper-two"),p3=$("#paper-three"),tapes=$("#tapes");
 const tapeData=[[-13,344,-1],[17,180,1],[-45,330,-1],[-17,76,1]];
 const tapeEls=tapeData.map(([angle,top,dir])=>{const el=document.createElement("div");el.className="tape";el.style.top=top+"px";const print=Array(7).fill("<span>ОПАСНОСТЬ</span>").join("");el.innerHTML='<div class="tape-half tape-left">'+print+'</div><div class="tape-half tape-right">'+print+'</div>';tapes.append(el);return{el,angle,dir,halves:$$(".tape-half",el)}});
@@ -77,7 +98,7 @@ function renderEvidence(p){
   });
   const lift=ease(range(p,.33,.51));drawer.style.opacity=String(ease(range(p,.025,.17))*(1-lift));drawer.style.transform="scale("+mix(1,1.08,lift)+")";drawer.style.visibility=lift>=1?"hidden":"visible";
   note.disabled=p<.20||p>.33;
-  mainPaper.style.opacity=String(ease(range(p,.025,.17)));mainPaper.style.left=mix(522,515,lift)+"px";mainPaper.style.top=mix(153,147,lift)+"px";mainPaper.style.width=mix(467,468,lift)+"px";mainPaper.style.height=mix(149,571,lift)+"px";mainPaper.style.transform="rotate("+(2*lift)+"deg)";$(".note-art").style.opacity=String(1-lift);paperCopy.style.opacity=String(ease(range(lift,.42,1)));
+  mainPaper.style.opacity=String(ease(range(p,.025,.17)));mainPaper.style.transform="translate3d("+mix(7,0,lift)+"px,"+mix(6,0,lift)+"px,0) rotate("+(2*lift)+"deg) scale(1,"+mix(149/571,1,lift)+")";$(".note-art").style.opacity=String(1-lift);paperCopy.style.opacity=String(ease(range(lift,.42,1)));
   function stack(el,start,end,dx,rot){const v=ease(range(p,start,end));el.style.visibility=v===0?"hidden":"visible";el.style.transform="translate("+dx*v+"px,"+mix(900,0,v)+"px) rotate("+rot*v+"deg)";el.style.opacity=String(v>0?1:0);}
   stack(p2,.56,.73,-28,-5);stack(p3,.77,.94,36,5);
 }
@@ -90,29 +111,53 @@ const folderData=[
 ];
 const archive=$("#archive"),shelf=$("#folder-shelf"),folderEls=[];
 folderData.forEach(([pain,title,desc,solution,color],i)=>{
- const f=document.createElement("button");f.className="folder";f.setAttribute("aria-label",pain);f.style.setProperty("--folder-height",[546,465,439,481,465][i]+"px");
- f.innerHTML='<div class="folder-spine"><img src="assets/folder-'+(i%4+1)+'.svg" alt=""><span>'+pain+'</span></div><div class="folder-detail"><div class="folder-sheet"><div class="tag">'+pain+'</div><h3>'+title+'</h3><p>'+desc+'</p><div class="solution">'+solution+'</div></div></div>';
+ const f=document.createElement("button");f.className="folder";f.setAttribute("aria-label",pain);f.style.setProperty("--folder-height",[546,465,439,481,465][i]+"px");const label=[[94.9693,217.902,77.371],[65,217,79],[52.7635,196.322,71.7591],[60,230,80],[65,217,79]][i];f.style.setProperty("--label-top",label[0]+"px");f.style.setProperty("--label-height",label[1]+"px");f.style.setProperty("--label-width",label[2]+"px");
+ f.innerHTML='<div class="folder-spine"><img src="assets/folder-'+([1,2,3,4,2][i])+'.svg" alt=""><span>'+pain+'</span></div><div class="folder-detail"><div class="folder-sheet"><div class="tag">'+pain+'</div><h3>'+title+'</h3><p>'+desc+'</p><div class="solution">'+solution+'</div></div></div>';
  f.addEventListener("click",()=>jump(archive,i/4));shelf.append(f);folderEls.push(f);
 });
-let activeFolder=0;$("#folder-prev").addEventListener("click",()=>jump(archive,Math.max(0,activeFolder-1)/4));$("#folder-next").addEventListener("click",()=>jump(archive,Math.min(4,activeFolder+1)/4));
+let activeFolder=-1;
 function renderArchive(p){
- const pos=p*4,index=Math.round(pos);activeFolder=index;$("#folder-count").textContent=String(index+1).padStart(2,"0")+" / 05";
- folderEls.forEach((f,i)=>{const openness=ease(clamp(1-Math.abs(i-pos)));f.style.setProperty("--folder-width",117+openness*617+"px");f.style.setProperty("--spine-width",117*(1-openness)+"px");f.style.setProperty("--open",openness);const detail=$(".folder-detail",f);detail.style.opacity=String(ease(range(openness,.2,.9)));detail.style.transform="scaleX("+mix(.8,1,openness)+")";f.setAttribute("aria-expanded",String(i===index));});
+ const pos=p*4,index=Math.round(pos);
+ if(index!==activeFolder){activeFolder=index;$("#folder-count").textContent=String(index+1).padStart(2,"0")+" / 05";folderEls.forEach((f,i)=>f.setAttribute("aria-expanded",String(i===index)));}
+ let x=19;
+ folderEls.forEach((f,i)=>{
+   const openness=ease(clamp(1-Math.abs(i-pos))),width=117+openness*617,spine=117*(1-openness);
+   f.style.transform="translate3d("+x+"px,0,0)";
+   f.style.setProperty("--folder-visible",width+"px");
+   f.style.setProperty("--spine-width",spine+"px");
+   f.style.setProperty("--open",openness);
+   const detail=$(".folder-detail",f);detail.style.opacity=String(ease(range(openness,.2,.9)));
+   detail.style.transform="translate3d("+spine+"px,0,0)";
+   x+=width+38;
+ });
 }
-const timelines=[[intro,renderIntro],[office,renderOffice],[cases,renderCases],[evidence,renderEvidence],[archive,renderArchive]];const last=new Map();function render(){scheduled=false;if(smoother){for(const el of sections){const y=clamp(-el.getBoundingClientRect().top,0,Math.max(0,el.offsetHeight-viewport()));el.firstElementChild.style.transform="translate3d(0,"+y+"px,0)";}}for(const [el,fn] of timelines){const p=progress(el);if(last.get(el)!==p){fn(p);last.set(el,p)}}}
-function requestRender(){if(!scheduled){scheduled=true;requestAnimationFrame(render)}}
-window.addEventListener("scroll",requestRender,{passive:true});window.addEventListener("resize",resize,{passive:true});resize();
+const timelines=new Map([[intro,renderIntro],[office,renderOffice],[cases,renderCases],[evidence,renderEvidence],[archive,renderArchive]]),last=new Map();
+function render(y=smoother?smoother.scrollTop():window.scrollY, pinned=!!smoother){
+ scheduled=false;if(!Number.isFinite(y)||y===renderedY)return;renderedY=y;
+ for(const [el,m] of layout){
+   const relative=y-m.top,offset=clamp(relative,0,m.travel);
+   if(pinned&&m.travel>0&&m.pin!==offset){m.stage.style.transform="translate3d(0,"+offset+"px,0)";m.pin=offset;}
+   const draw=timelines.get(el);
+   if(draw){const p=clamp(relative/Math.max(1,m.travel));if(last.get(el)!==p){draw(p);last.set(el,p);}}
+ }
+}
+function requestRender(){if(!scheduled){scheduled=true;requestAnimationFrame(()=>render());}}
+window.addEventListener("scroll",()=>{if(!smoother)requestRender();},{passive:true});
+window.addEventListener("resize",resize,{passive:true});resize();
 if(!reduced&&window.gsap&&window.ScrollTrigger&&window.ScrollSmoother){
-  gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
-  root.classList.add("smoothing");
-  smoother=ScrollSmoother.create({smooth:2,effects:true,onUpdate:requestRender});
-  ScrollTrigger.refresh();requestRender();
+ gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
+ if(ScrollTrigger.isTouch!==1){
+   root.classList.add("smoothing");
+   smoother=ScrollSmoother.create({smooth:2,effects:true,wholePixels:false,onUpdate:self=>render(self.scrollTop(),true)});
+   measure();ScrollTrigger.refresh();requestRender();
+   ScrollTrigger.addEventListener("refresh",()=>{measure();requestRender();});
+ }
 }
 $$('a[href^="#"]').forEach(a=>a.addEventListener("click",e=>{const target=$(a.getAttribute("href"));if(smoother&&target){e.preventDefault();smoother.scrollTo(target,true,"top top");history.replaceState(null,"",a.getAttribute("href"));}}));
 const subscribe=$("#subscribe");
 if("IntersectionObserver" in window)new IntersectionObserver(entries=>entries.forEach(entry=>subscribe.classList.toggle("in-view",entry.isIntersecting)),{threshold:.05}).observe(subscribe);else subscribe.classList.add("in-view");
 const dialog=$("#email-dialog"),form=$("#email-form"),status=$(".form-status",form);
 $$("[data-subscribe]").forEach(b=>b.addEventListener("click",()=>{status.textContent="";dialog.showModal();$("#email").focus()}));$(".close",dialog).addEventListener("click",()=>dialog.close());dialog.addEventListener("click",e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
-form.addEventListener("submit",async e=>{e.preventDefault();const endpoint=window.CONTRARIUM_FORM_ENDPOINT;const submit=$("button[type=submit]",form);if(!endpoint||!/^https:\/\/formspree\.io\/f\/[a-zA-Z0-9]+$/.test(endpoint)){status.textContent="Это предварительная версия. Приём email ещё не подключён — адрес не отправлен.";return;}if(location.protocol==="file:"){status.textContent="Для отправки откройте сайт через HTTP или HTTPS.";return;}submit.disabled=true;status.textContent="Отправляем…";try{const result=await fetch(endpoint,{method:"POST",body:new FormData(form),headers:{Accept:"application/json"}});if(!result.ok)throw Error("submit");status.textContent="Спасибо! Заявка отправлена.";form.reset()}catch{status.textContent="Не удалось отправить. Попробуйте ещё раз позже."}finally{submit.disabled=false}});
-$$(".faq details").forEach(d=>d.addEventListener("toggle",()=>{if(d.open)$$(".faq details").filter(x=>x!==d).forEach(x=>x.open=false);if(smoother)ScrollTrigger.refresh()}));
+form.addEventListener("submit",async e=>{e.preventDefault();const endpoint=window.CONTRARIUM_FORM_ENDPOINT;const submit=$("button[type=submit]",form);if(!endpoint||!/^https:\/\/formspree\.io\/f\/[a-zA-Z0-9]+$/.test(endpoint)){status.textContent="Не удалось отправить заявку. Попробуйте позже.";return;}if(location.protocol==="file:"){status.textContent="Для отправки откройте сайт через HTTP или HTTPS.";return;}submit.disabled=true;status.textContent="Отправляем…";try{const result=await fetch(endpoint,{method:"POST",body:new FormData(form),headers:{Accept:"application/json"}});if(!result.ok)throw Error("submit");status.textContent="Спасибо! Заявка отправлена.";form.reset()}catch{status.textContent="Не удалось отправить. Попробуйте ещё раз позже."}finally{submit.disabled=false}});
+let faqRefresh=false;$$(".faq details").forEach(d=>d.addEventListener("toggle",()=>{if(d.open)$$(".faq details").filter(x=>x!==d).forEach(x=>x.open=false);if(!faqRefresh){faqRefresh=true;requestAnimationFrame(()=>{faqRefresh=false;measure();if(smoother)ScrollTrigger.refresh();requestRender()});}}));
 })();

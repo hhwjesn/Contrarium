@@ -112,3 +112,57 @@ dialog input[type=email]{background:var(--dark);border-color:var(--light)}
 @media(max-width:800px){.faq{padding:55px 20px}.faq summary{font-size:23px;padding:20px}.faq details p{font-size:18px;padding:0 20px 20px}.faq-title h2{font-size:58px}.hero-cta{font-family:"Arial Narrow","Liberation Sans Narrow",Arial,sans-serif}}
 
 .subscribe-copy .cta{font-family:"Arial Narrow","Liberation Sans Narrow","Aptos Narrow",Arial,sans-serif}
+
+/* Motion and hover refinement. */
+.smoothing .scene .stage{backface-visibility:hidden}
+.canvas{backface-visibility:hidden}
+.intro-lines .letter{will-change:auto}
+.paper-main{left:515px;top:147px;width:468px;height:571px;transform-origin:top left}
+.scramble-token{position:relative;display:inline-block;white-space:nowrap;vertical-align:baseline}
+.scramble-token .scramble-original{display:block}
+.scramble-token .scramble-animated{white-space:nowrap;overflow:hidden;overflow-wrap:normal}
+.cta{
+  background-color:var(--green);
+  background-image:linear-gradient(112deg,var(--green) 0%,var(--green) 28%,var(--light) 43%,var(--green) 56%,var(--purple) 78%,var(--green) 100%);
+  background-size:360% 100%;background-position:0 50%;background-repeat:no-repeat;
+  transition:background-position .85s cubic-bezier(.22,.61,.36,1),border-color .25s;
+}
+.cta:hover,.cta:focus-visible{
+  background-color:var(--green);
+  background-image:linear-gradient(112deg,var(--green) 0%,var(--green) 28%,var(--light) 43%,var(--green) 56%,var(--purple) 78%,var(--green) 100%);
+  background-size:360% 100%;background-position:100% 50%;
+  border-color:var(--dark);color:var(--dark);
+  animation:button-sheen 1.8s .85s ease-in-out infinite alternate;
+}
+@keyframes button-sheen{from{background-position:100% 50%}to{background-position:0 50%}}
+.case-card:nth-child(n){position:relative;isolation:isolate;background:var(--dark);color:var(--light);transition:color .25s}
+.case-card::before{content:"";position:absolute;inset:205px 0 0;z-index:-1;background:linear-gradient(150deg,var(--light),var(--green) 43%,var(--purple) 140%);opacity:0;transition:opacity .3s ease}
+.case-card:nth-child(n) .case-cover{background:var(--dark)}
+.case-card:nth-child(n) .case-cover svg{color:var(--light);transition:color .3s}
+.case-cover img{filter:grayscale(1);transition:filter .35s ease}
+.case-card:nth-child(n):hover,.case-card:nth-child(n):focus-within{color:var(--dark)}
+.case-card:hover::before,.case-card:focus-within::before{opacity:1}
+.case-card:hover .case-cover img,.case-card:focus-within .case-cover img{filter:grayscale(0)}
+.case-card:nth-child(n):hover .case-cover svg,.case-card:focus-within .case-cover svg{color:var(--green)}
+/* Position the folders without resizing their neighbouring elements every frame. */
+.folder-shelf{display:block}
+.folder{position:absolute;left:0;bottom:0;width:734px;display:block;will-change:transform;clip-path:inset(0 calc(734px - var(--folder-visible,117px)) 0 0)}
+.folder-spine{position:absolute;left:0;bottom:0;width:117px;height:var(--folder-height);clip-path:inset(0 calc(117px - var(--spine-width,117px)) 0 0)}
+.folder-spine span{
+  left:50%;right:auto;top:var(--label-top);width:var(--label-width);height:var(--label-height);
+  max-height:none;display:flex;align-items:center;justify-content:center;
+  text-align:center;writing-mode:vertical-rl;transform:translateX(-50%) rotate(180deg);
+  font-size:18px;line-height:1.07;white-space:normal;padding:8px 6px;overflow-wrap:normal;
+}
+.folder-detail{position:absolute;left:0;bottom:0;width:734px;min-width:734px;height:452px;flex:none;transform-origin:left center;clip-path:inset(0 calc(734px - var(--open,0)*734px) 0 0)}
+/* The final scene uses a restrained vector seal; only the outer rings rotate. */
+.subscribe-orbit{left:966px;top:86px;width:445px;height:445px}
+.faq{padding:85px max(24px,calc((100vw - 1392px)/2)) 105px}
+.faq details{position:relative;isolation:isolate;border:1px solid var(--light);border-radius:0;background:var(--dark);color:var(--light)}
+.faq details::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(150deg,var(--light),var(--green) 43%,var(--purple) 140%);opacity:0;transition:opacity .3s ease}
+.faq details[open],.faq details:hover,.faq details:focus-within{background:var(--dark);color:var(--dark);border-color:var(--light)}
+.faq details[open]::before,.faq details:hover::before,.faq details:focus-within::before{opacity:1}
+.faq details p{color:inherit}
+.faq summary span:before,.faq summary span:after{background:currentColor}
+@media(max-width:800px){.faq{padding:55px 20px}}
+@media(prefers-reduced-motion:reduce){.cta:hover,.cta:focus-visible{animation:none}}
