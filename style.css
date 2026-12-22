@@ -1568,26 +1568,29 @@ html.smoothing {
   top: 285px;
   left: 0;
 }
-.subscribe-orbit {
+.subscribe-sign {
   position: absolute;
-  left: 965px;
-  top: 86px;
-  width: 445px;
-  height: 445px;
+  left: 984px;
+  top: 103px;
+  width: 413px;
+  height: 418px;
   overflow: visible;
+  pointer-events: none;
 }
-.orbit-ring {
-  transform-origin: 240px 240px;
-  animation: orbit-turn var(--period) linear infinite var(--direction);
+.sign-rotor {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  animation: sign-turn 32s linear infinite;
   animation-play-state: paused;
 }
-.in-view .orbit-ring {
+.in-view .sign-rotor {
   animation-play-state: running;
 }
-@keyframes orbit-turn {
-  to {
-    transform: rotate(360deg);
-  }
+@keyframes sign-turn {
+  to { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sign-rotor { animation: none !important; }
 }
 .faq {
   display: block;
@@ -1864,12 +1867,7 @@ dialog input[type="email"] {
   clip-path: inset(0 calc(734px - var(--open, 0) * 734px) 0 0);
 }
 /* The final scene uses a restrained vector seal; only the outer rings rotate. */
-.subscribe-orbit {
-  left: 966px;
-  top: 86px;
-  width: 445px;
-  height: 445px;
-}
+
 .faq {
   padding: 85px max(24px, calc((100vw - 1392px) / 2)) 105px;
 }
@@ -2145,20 +2143,42 @@ dialog input[type="email"] {
 a.case-card { text-decoration: none; color: inherit; cursor: pointer; }
 a.case-card:focus-visible { outline: 2px solid #01F0BD; outline-offset: -3px; }
 
-/* Frame 86 — компактный подвал */
+/* Frame 86 — геометрия оригинального макета */
 footer.footer-simple {
   min-height: 196px;
-  padding: 90px 24px 24px;
+  padding: 98px 24px 24px;
   background: #333333;
   color: #C7FFFF;
   border: 0;
+  position: relative;
 }
-.footer-simple-row { display: flex; align-items: center; justify-content: space-between; gap: 24px; font-size: 20px; }
+.footer-simple-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  font-size: 20px;
+  line-height: 24px;
+}
 .footer-simple-row p { margin: 0; font-size: inherit; }
-.footer-simple-row nav { display: flex; width: min(686px, 49vw); justify-content: space-between; gap: 20px; }
-.footer-privacy { display: inline-block; font-size: 14px; margin-top: 27px; opacity: .72; }
+.footer-simple-row nav {
+  display: grid;
+  width: min(686px, 49.3%);
+  grid-template-columns: 169fr 301fr 186fr auto;
+  align-items: center;
+}
+.footer-privacy {
+  display: inline-block;
+  position: absolute;
+  left: 24px;
+  bottom: 20px;
+  font-size: 14px;
+  line-height: 18px;
+  opacity: .72;
+}
 @media (max-width: 800px) {
-  footer.footer-simple { padding: 36px 20px 24px; }
+  footer.footer-simple { padding: 36px 20px 24px; min-height: 0; }
   .footer-simple-row { align-items: flex-start; flex-direction: column; }
-  .footer-simple-row nav { width: 100%; flex-wrap: wrap; justify-content: flex-start; gap: 14px 24px; }
+  .footer-simple-row nav { width: 100%; display: flex; flex-wrap: wrap; gap: 14px 24px; }
+  .footer-privacy { position: static; margin-top: 24px; }
 }

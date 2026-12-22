@@ -314,47 +314,47 @@
     [
         "01",
         "Читать на Дзене",
-        "https://dzen.ru/a/ath95jGOnjkU8ZzI?share_to=link"
+        "https://dzen.ru/a/aynEmcVUt1KH6SoV"
     ],
     [
         "02",
         "Читать на Дзене",
-        "https://dzen.ru/a/atkRxAjavwEFAieK?share_to=link"
+        "https://dzen.ru/a/ayhNOvMoqnY25xId"
     ],
     [
         "03",
         "Читать на Дзене",
-        "https://dzen.ru/a/atog-UDDrQ5_each?share_to=link"
+        "https://dzen.ru/a/ayhJWwhDUWdkz6Xm"
     ],
     [
         "04",
         "Читать на Дзене",
-        "https://dzen.ru/b/atqRS-k2jUotGz_8?share_to=link"
+        "https://dzen.ru/a/ayhDxd8YyEl9iHjv"
     ],
     [
         "05",
         "Читать на Дзене",
-        "https://dzen.ru/a/at-kG5XnO2bSJ-ca?share_to=link"
+        "https://dzen.ru/a/avSA1ma0T2ZFlBKb"
     ],
     [
         "06",
         "Читать на Дзене",
-        "https://dzen.ru/a/avSA1ma0T2ZFlBKb?share_to=link"
+        "https://dzen.ru/a/at-kG5XnO2bSJ-ca"
     ],
     [
         "07",
         "Читать на Дзене",
-        "https://dzen.ru/a/ayhDxd8YyEl9iHjv?share_to=link"
+        "https://dzen.ru/a/atog-UDDrQ5_each"
     ],
     [
         "08",
         "Читать на Дзене",
-        "https://dzen.ru/a/ayhJWwhDUWdkz6Xm?share_to=link"
+        "https://dzen.ru/a/atkRxAjavwEFAieK"
     ],
     [
         "09",
         "Читать на Дзене",
-        "https://dzen.ru/a/ayhNOvMoqnY25xId?share_to=link"
+        "https://dzen.ru/a/ath95jGOnjkU8ZzI"
     ]
 ]
   const motifs = [
