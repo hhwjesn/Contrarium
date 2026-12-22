@@ -1,37 +1,35 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Contrarium — исследуйте то, что скрыто</title><link rel="stylesheet" href="style.css"><link rel="preload" href="assets/комната-3й-экран.svg" as="image"><link rel="preload" href="assets/приближенный-комп.svg" as="image"><script src="config.js" defer></script><script src="script.js" defer></script></head>
-<body><main>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Contrarium — исследуйте то, что скрыто</title><link rel="stylesheet" href="style.css"><link rel="preload" href="assets/комната-3й-экран.svg" as="image"><link rel="preload" href="assets/приближенный-комп.svg" as="image"><script src="config.js" defer></script><script src="vendor/gsap.min.js" defer></script><script src="vendor/ScrollTrigger.min.js" defer></script><script src="vendor/ScrollSmoother.min.js" defer></script><script src="script.js" defer></script></head>
+<body><div id="smooth-wrapper"><div id="smooth-content"><main>
 <section id="hero" class="scene" data-length="0"><div class="stage"><div class="canvas hero">
   <div class="hero-title"><h1>Contrarium</h1></div>
   <div class="blinds" id="blinds"><img src="assets/жалюзи.svg" alt="" width="1436" height="683"></div>
   <button class="hero-handle" id="handle" aria-label="Открыть жалюзи: нажмите или потяните вниз" aria-expanded="false"><img src="assets/палочка.svg" width="37" height="612" alt=""></button>
-  <header class="topbar"><nav aria-label="Основное меню"><a href="#intro">О нас</a><a href="#cases">Для кого</a><a href="#archive">Возможности</a><a href="#faq">FAQ</a></nav><button data-subscribe class="cta">Присоединиться <span>↗</span></button></header>
-  <div class="hero-caption">Присоединяйтесь к платформе конспирологов, исследуйте то, что скрыто</div><a class="scroll-link" href="#intro" aria-label="Далее">↓</a>
+  <header class="topbar"><nav aria-label="Основное меню"><a href="#intro">О нас</a><a href="#archive">Архив</a><a href="#cases">Для кого</a><a href="#faq">Faq</a></nav></header>
+  <div class="hero-caption">Присоединяйтесь к платформе конспирологов, исследуйте то, что скрыто</div><button data-subscribe class="cta hero-cta">Присоединиться</button>
 </div></div></section>
-<section id="intro" class="scene" data-length="2.55"><div class="stage"><div class="canvas intro">
+<section id="intro" class="scene" data-length="3.1"><div class="stage"><div class="canvas intro">
   <div class="intro-lines">
     <p>Contrarium — платформа для исследования конспирологического архива</p>
     <p>Читайте разборы, публикуйте свои собственные теории</p>
+    <p>Анализируйте истории тайных обществ и нераскрытых загадок</p>
     <p>Находите единомышленников без информационного шума</p>
-  </div><div class="intro-progress"><span></span><i></i><i></i><i></i></div>
+  </div><img class="intro-hole" src="assets/intro-hole.svg" alt="">
 </div></div></section>
-<section id="office" class="scene" data-length="1.18"><div class="stage"><div class="canvas office">
+<section id="office" class="scene" data-length="2.35"><div class="stage"><div class="canvas office">
   <img class="office-art" src="assets/комната-3й-экран.svg" width="1440" height="790" alt="Комната с компьютером" fetchpriority="high">
   <div class="monitor" id="monitor"><img src="assets/приближенный-комп.svg" width="1440" height="800" alt="">
-    <article class="screen"><div class="screen-top"><strong>Contrarium</strong><span>Архив / О платформе</span><span class="screen-status">●</span></div>
-      <div class="screen-article"><div class="article-meta">О ПРОЕКТЕ <span>·</span> 2 мин чтения</div>
-      <h2>Устали собирать нужную информацию по кускам в сомнительных чатах и разных форумах?</h2>
-      <div class="article-rule"></div>
-      <p class="scramble">Информация об альтернативных версиях событий теряется в потоке спама или разбросана по разным источникам.</p>
-      <p class="scramble">Мы создаём платформу, где можно систематизировать материалы, сравнивать гипотезы и возвращаться к найденным источникам. Обсуждайте версии, опираясь на аргументы и факты.</p>
+    <article class="screen"><div class="screen-article"><h2>Устали собирать нужную информацию по кускам в сомнительных чатах и разных форумах?</h2>
+      <div class="screen-copy">
+      <p class="scramble">Информация об альтернативных версиях событий либо теряется в потоке спама, либо мгновенно удаляется алгоритмами. Найти адекватную дискуссию, где гипотезы проверяют фактами, а не высмеивают, довольно трудно.</p>
+      <p class="scramble">Мы создаём платформу исключительно для тех, кто интересуется конспирологией.</p></div>
       </div>
     </article>
   </div>
 </div></div></section>
 <section id="cases" class="scene" data-length="1.65"><div class="stage"><div class="canvas cases">
-  <div class="cases-head"><h2>Любопытство — начало исследования</h2><p>Для тех, кто ищет ответы<br>и проверяет разные версии.</p></div>
   <div class="cards-window"><div class="cards-track" id="cards"></div></div>
-  <div class="case-nav" aria-label="Ряды карточек"><button data-row="0" aria-label="Первый ряд"></button><button data-row="1" aria-label="Второй ряд"></button><button data-row="2" aria-label="Третий ряд"></button></div><div class="case-scroll">↓ ↑</div>
+  <div class="case-nav" aria-label="Группы карточек"><button data-row="0" aria-label="Первая группа"></button><button data-row="1" aria-label="Вторая группа"></button><button data-row="2" aria-label="Третья группа"></button></div>
 </div></div></section>
 <section id="danger" class="scene" data-length="3.1"><div class="stage"><div class="canvas evidence">
   <div class="drawer" id="drawer"><img class="drawer-art" src="assets/ящик.svg" width="1355" height="797" alt="Архивный ящик"></div>
@@ -44,18 +42,18 @@
   <div id="tapes" aria-hidden="true"></div>
 </div></div></section>
 <section id="archive" class="scene" data-length="3.5"><div class="stage"><div class="canvas archive">
-  <h2>Делаем исследования<br>удобнее</h2><div class="archive-line"><span>Организуйте информацию. Сравнивайте версии.</span><span id="folder-count">01 / 05</span></div>
+  <h2>Делаем исследования удобнее</h2><div class="archive-line"><span id="folder-count">01 / 05</span></div>
   <div class="folder-shelf" id="folder-shelf" aria-label="Возможности платформы"></div><div class="shelf-edge"></div>
   <div class="folder-nav"><button id="folder-prev" aria-label="Предыдущая папка">↑</button><button id="folder-next" aria-label="Следующая папка">↓</button></div>
 </div></div></section>
-<section id="subscribe" class="subscribe"><div><h2>Скоро откроется пространство для тех, кто задаёт важные вопросы</h2><p>Подпишитесь на обновления, чтобы первыми узнать о запуске, получить доступ к ранней версии и стать частью сообщества с первого дня.</p><button class="cta" data-subscribe>Подписаться <span>↗</span></button></div><div class="subscribe-mark" aria-hidden="true">C<span>.</span></div></section>
-<section id="faq" class="faq"><div class="faq-title"><h2>FAQ</h2><p>Часто задаваемые вопросы</p></div><div class="faq-list">
+<section id="subscribe" class="scene" data-length="0"><div class="stage"><div class="canvas subscribe-canvas"><div class="subscribe-band"></div><div class="subscribe-copy"><h2>Скоро откроется пространство для тех, кто задаёт важные вопросы</h2><p>Подпишитесь на обновления, чтобы первыми узнать о запуске, получить доступ к ранней версии и стать частью сообщества с первого дня.</p><button class="cta" data-subscribe>Подписаться ⟶</button></div><svg class="subscribe-orbit" viewBox="0 0 480 480" aria-hidden="true"><defs><linearGradient id="orbit-a" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#C7FFFF"/><stop offset=".48" stop-color="#01F0BD"/><stop offset="1" stop-color="#8500C9"/></linearGradient><linearGradient id="orbit-b" x1="1" y1="0" x2="0" y2="1"><stop stop-color="#8500C9"/><stop offset=".55" stop-color="#01F0BD"/><stop offset="1" stop-color="#C7FFFF"/></linearGradient></defs><g class="orbit-ring" style="--period:22s;--direction:normal"><circle cx="240" cy="240" r="215" fill="none" stroke="#333333" stroke-opacity=".22" stroke-width="24"/><path d="M455.00 240.00 A215 215 0 0 1 221.26 454.18" fill="none" stroke="url(#orbit-a)" stroke-width="25" stroke-linecap="round"/><path d="M132.50 426.20 A215 215 0 0 1 63.88 116.68" fill="none" stroke="url(#orbit-b)" stroke-width="25" stroke-linecap="round"/><path d="M132.50 53.80 A215 215 0 0 1 434.86 149.14" fill="none" stroke="url(#orbit-a)" stroke-width="25" stroke-linecap="round"/></g><g class="orbit-ring" style="--period:27s;--direction:reverse"><circle cx="240" cy="240" r="178" fill="none" stroke="#333333" stroke-opacity=".22" stroke-width="24"/><path d="M392.58 331.68 A178 178 0 0 1 140.46 387.57" fill="none" stroke="url(#orbit-b)" stroke-width="25" stroke-linecap="round"/><path d="M84.32 326.30 A178 178 0 0 1 161.97 80.01" fill="none" stroke="url(#orbit-a)" stroke-width="25" stroke-linecap="round"/><path d="M243.11 62.03 A178 178 0 0 1 417.57 252.42" fill="none" stroke="url(#orbit-b)" stroke-width="25" stroke-linecap="round"/></g><g class="orbit-ring" style="--period:32s;--direction:normal"><circle cx="240" cy="240" r="142" fill="none" stroke="#333333" stroke-opacity=".22" stroke-width="24"/><path d="M306.66 365.38 A142 142 0 0 1 113.48 304.47" fill="none" stroke="url(#orbit-a)" stroke-width="25" stroke-linecap="round"/><path d="M98.09 235.04 A142 142 0 0 1 247.43 98.19" fill="none" stroke="url(#orbit-b)" stroke-width="25" stroke-linecap="round"/><path d="M315.25 119.58 A142 142 0 0 1 359.09 317.34" fill="none" stroke="url(#orbit-a)" stroke-width="25" stroke-linecap="round"/></g><g class="orbit-ring" style="--period:37s;--direction:reverse"><circle cx="240" cy="240" r="106" fill="none" stroke="#333333" stroke-opacity=".22" stroke-width="24"/><path d="M234.45 345.85 A106 106 0 0 1 134.06 236.30" fill="none" stroke="url(#orbit-b)" stroke-width="25" stroke-linecap="round"/><path d="M151.10 182.27 A106 106 0 0 1 296.17 150.11" fill="none" stroke="url(#orbit-a)" stroke-width="25" stroke-linecap="round"/><path d="M334.45 191.88 A106 106 0 0 1 289.76 333.59" fill="none" stroke="url(#orbit-b)" stroke-width="25" stroke-linecap="round"/></g><g class="orbit-ring" style="--period:42s;--direction:normal"><circle cx="240" cy="240" r="70" fill="none" stroke="#333333" stroke-opacity=".22" stroke-width="24"/><path d="M200.86 298.03 A70 70 0 0 1 241.22 170.01" fill="none" stroke="url(#orbit-a)" stroke-width="25" stroke-linecap="round"/><path d="M279.14 181.97 A70 70 0 0 1 238.78 309.99" fill="none" stroke="url(#orbit-b)" stroke-width="25" stroke-linecap="round"/></g><g class="orbit-ring" style="--period:47s;--direction:reverse"><circle cx="240" cy="240" r="34" fill="none" stroke="#333333" stroke-opacity=".22" stroke-width="24"/><path d="M209.19 254.37 A34 34 0 0 1 257.00 210.56" fill="none" stroke="url(#orbit-b)" stroke-width="25" stroke-linecap="round"/><path d="M270.81 225.63 A34 34 0 0 1 223.00 269.44" fill="none" stroke="url(#orbit-a)" stroke-width="25" stroke-linecap="round"/></g></svg></div></div></section>
+<section id="faq" class="faq"><div class="faq-title"><h2>FAQ</h2></div><div class="faq-list">
 <details><summary>Что такое Contrarium?<span></span></summary><p>Это будущая платформа для изучения конспирологических гипотез и исторических загадок. Она объединяет материалы, версии, источники и заметки в одном пространстве.</p></details>
 <details><summary>Для кого создана платформа?<span></span></summary><p>Для тех, кто интересуется альтернативными версиями событий и хочет системно изучать темы, а не искать информацию по десяткам чатов и форумов.</p></details>
 <details><summary>Можно ли публиковать свои теории?<span></span></summary><p>Да, в планах — публикация собственных гипотез с аргументами и ссылками на источники, а также обсуждение с единомышленниками.</p></details>
 <details><summary>Как будут проверяться материалы?<span></span></summary><p>Мы хотим отделять факты от предположений, сохранять ссылки на источники и давать возможность сопоставлять версии. Публикация гипотезы не означает подтверждения её достоверности.</p></details>
 <details><summary>Когда состоится запуск?<span></span></summary><p>Дата пока не объявлена. Оставьте email, чтобы получить письмо о запуске и возможном раннем доступе.</p></details>
 </div></section></main>
-<footer><div class="footer-top"><a href="#hero" class="brand">Contrarium<span>.</span></a><a href="#hero" class="up">Наверх ↑</a></div><div class="footer-mid"><p>Исследуйте то, что скрыто.</p><nav aria-label="Подвал"><a href="#intro">О нас</a><a href="#cases">Для кого</a><a href="#archive">Возможности</a><a href="#faq">FAQ</a></nav><button data-subscribe class="cta">Присоединиться ↗</button></div><div class="footer-bottom"><small>© Contrarium 2026</small><a href="privacy.html">Политика конфиденциальности</a></div></footer>
+<footer><div class="footer-top"><a href="#hero" class="brand">Contrarium<span>.</span></a><a href="#hero" class="up">Наверх ↑</a></div><div class="footer-mid"><p>Исследуйте то, что скрыто.</p><nav aria-label="Подвал"><a href="#intro">О нас</a><a href="#cases">Для кого</a><a href="#archive">Возможности</a><a href="#faq">FAQ</a></nav><button data-subscribe class="cta">Присоединиться ↗</button></div><div class="footer-bottom"><small>© Contrarium 2026</small><a href="privacy.html">Политика конфиденциальности</a></div></footer></div></div>
 <dialog id="email-dialog"><form id="email-form"><button type="button" class="close" aria-label="Закрыть">×</button><h2>Будьте среди первых</h2><p>Оставьте почту, чтобы узнать о запуске Contrarium.</p><input id="email" name="email" type="email" aria-label="Ваш email" placeholder="name@example.com" required autocomplete="email"><label class="consent"><input type="checkbox" name="consent" value="yes" required><span>Согласен(-на) получать новости о запуске и принимаю <a href="privacy.html" target="_blank" rel="noopener">политику конфиденциальности</a>.</span></label><input name="_gotcha" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="submit" class="cta">Отправить ↗</button><p class="form-status" role="status"></p></form></dialog>
 </body></html>

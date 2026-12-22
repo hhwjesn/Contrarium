@@ -1,0 +1,19 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="117" height="546" viewBox="0 0 117 546" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 76">
+<rect id="Rectangle 49" x="0.5" y="0.500053" width="116" height="545" fill="url(#paint0_linear_0_106)" stroke="#333333"/>
+<g id="Ellipse 5">
+<ellipse cx="57.0443" cy="477.746" rx="46.2339" ry="46" fill="#C7FFFF"/>
+<mask id="stroke0_0_106" fill="white">
+<path d="M103.278 477.746C103.278 503.151 82.5785 523.746 57.0443 523.746C31.51 523.746 10.8104 503.151 10.8104 477.746C10.8104 452.341 31.51 431.746 57.0443 431.746C82.5785 431.746 103.278 452.341 103.278 477.746Z"/>
+</mask>
+<ellipse cx="57.0443" cy="477.746" rx="46.2339" ry="46" stroke-width="8" stroke="#333333" mask="url(#stroke0_0_106)"/>
+</g>
+<rect id="Rectangle 64" x="18.3583" y="94.9693" width="77.371" height="217.902" fill="#C7FFFF"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_106" x1="58.5" y1="5.28864e-05" x2="58.5" y2="546" gradientUnits="userSpaceOnUse">
+<stop stop-color="#01F0BD"/>
+<stop offset="1" stop-color="#8500C9"/>
+</linearGradient>
+</defs>
+</svg>
