@@ -13,7 +13,7 @@ let scheduled=false, smoother=null, layout=new Map(), renderedY=NaN;
 const content=$("#smooth-content");
 function measure(){
   const origin=content.getBoundingClientRect().top,h=viewport();
-  layout=new Map(sections.map(el=>[el,{top:el.getBoundingClientRect().top-origin,travel:Math.max(0,el.offsetHeight-h),stage:el.firstElementChild}]));
+  layout=new Map(sections.map(el=>[el,{top:el.getBoundingClientRect().top-origin,travel:Math.max(0,el.getBoundingClientRect().height-h),stage:el.firstElementChild}]));
   renderedY=NaN;
 }
 
@@ -84,21 +84,21 @@ const motifs=[
 '<rect x="125" y="44" width="200" height="172"/><path d="M148 188L191 125L219 147L271 92L304 188ZM148 64H303"/><circle cx="173" cy="92" r="15"/>',
 '<path d="M125 68H325V192H125Z M145 91H305M145 111H305M145 131H305M145 151H305M145 171H305" stroke-dasharray="12 7"/><path d="M225 36V220"/>'];
 const cards=$("#cards"),cases=$("#cases");
-caseData.forEach(([num,title],i)=>{if(i%3===0){const row=document.createElement("div");row.className="cards-row";cards.append(row)}const article=document.createElement("article");article.className="case-card";article.innerHTML='<div class="case-cover" aria-hidden="true"><svg viewBox="0 0 450 255" fill="none" stroke="currentColor" stroke-width="1.25">'+motifs[i]+'</svg></div><div class="case-copy"><small>Дело №'+num+'</small><h3>'+title+'</h3></div>';if(i<3){const img=new Image();img.src="assets/case-"+(i+1)+".png";img.alt="";img.width=451;img.height=205;$(".case-cover",article).replaceChildren(img);}cards.lastElementChild.append(article);});
+caseData.forEach(([num,title],i)=>{if(i%3===0){const row=document.createElement("div");row.className="cards-row";cards.append(row)}const article=document.createElement("article");article.className="case-card";article.innerHTML='<div class="case-cover" aria-hidden="true"><svg viewBox="0 0 450 255" fill="none" stroke="currentColor" stroke-width="1.25">'+motifs[i]+'</svg></div><div class="case-copy"><small>Дело №'+num+'</small><h3>'+title+'</h3></div>';if(i<3){$(".case-cover",article).classList.add("has-photo");const img=new Image();img.src="assets/case-"+(i+1)+".png";img.alt="";img.width=451;img.height=205;$(".case-cover",article).replaceChildren(img);}cards.lastElementChild.append(article);});
 const caseButtons=$$(".case-nav button");caseButtons.forEach((btn,i)=>btn.addEventListener("click",()=>jump(cases,i/2)));
 function renderCases(p){const v=range(p,.04,.96);cards.style.transform="translate3d("+(-2824*v)+"px,0,0)";caseButtons.forEach((btn,i)=>btn.classList.toggle("active",i===Math.round(v*2)))}
 const evidence=$("#danger"),drawer=$("#drawer"),mainPaper=$("#paper-main"),paperCopy=$(".paper-copy"),note=$("#note-trigger"),p2=$("#paper-two"),p3=$("#paper-three"),tapes=$("#tapes");
 const tapeData=[[-13,344,-1],[17,180,1],[-45,330,-1],[-17,76,1]];
 const tapeEls=tapeData.map(([angle,top,dir])=>{const el=document.createElement("div");el.className="tape";el.style.top=top+"px";const print=Array(7).fill("<span>ОПАСНОСТЬ</span>").join("");el.innerHTML='<div class="tape-half tape-left">'+print+'</div><div class="tape-half tape-right">'+print+'</div>';tapes.append(el);return{el,angle,dir,halves:$$(".tape-half",el)}});
-note.addEventListener("click",()=>jump(evidence,.49));
+note.addEventListener("click",()=>jump(evidence,.51));
 function renderEvidence(p){
   const t=ease(range(p,.015,.22));tapeEls.forEach(({el,angle,halves},i)=>{
     el.style.transform="rotate("+angle+"deg)";el.style.visibility=t>=1?"hidden":"visible";
     halves.forEach((half,j)=>{const dir=j===0?-1:1;half.style.transform="translate("+dir*t*(1000+i*70)+"px,"+dir*t*(i%2?100:-100)+"px) rotate("+dir*t*12+"deg)"});
   });
   const lift=ease(range(p,.33,.51));drawer.style.opacity=String(ease(range(p,.025,.17))*(1-lift));drawer.style.transform="scale("+mix(1,1.08,lift)+")";drawer.style.visibility=lift>=1?"hidden":"visible";
-  note.disabled=p<.20||p>.33;
-  mainPaper.style.opacity=String(ease(range(p,.025,.17)));mainPaper.style.transform="translate3d("+mix(7,0,lift)+"px,"+mix(6,0,lift)+"px,0) rotate("+(2*lift)+"deg) scale(1,"+mix(149/571,1,lift)+")";$(".note-art").style.opacity=String(1-lift);paperCopy.style.opacity=String(ease(range(lift,.42,1)));
+  note.disabled=p<.19||p>.36;
+  mainPaper.style.opacity=String(ease(range(p,.025,.17)));mainPaper.style.left=mix(522,515,lift)+"px";mainPaper.style.top=mix(153,147,lift)+"px";mainPaper.style.width=mix(467,468,lift)+"px";mainPaper.style.height=mix(149,571,lift)+"px";mainPaper.style.transform="rotate("+(2*lift)+"deg)";$(".note-art").style.opacity=String(1-lift);paperCopy.style.opacity=String(ease(range(lift,.42,1)));
   function stack(el,start,end,dx,rot){const v=ease(range(p,start,end));el.style.visibility=v===0?"hidden":"visible";el.style.transform="translate("+dx*v+"px,"+mix(900,0,v)+"px) rotate("+rot*v+"deg)";el.style.opacity=String(v>0?1:0);}
   stack(p2,.56,.73,-28,-5);stack(p3,.77,.94,36,5);
 }
@@ -112,23 +112,20 @@ const folderData=[
 const archive=$("#archive"),shelf=$("#folder-shelf"),folderEls=[];
 folderData.forEach(([pain,title,desc,solution,color],i)=>{
  const f=document.createElement("button");f.className="folder";f.setAttribute("aria-label",pain);f.style.setProperty("--folder-height",[546,465,439,481,465][i]+"px");const label=[[94.9693,217.902,77.371],[65,217,79],[52.7635,196.322,71.7591],[60,230,80],[65,217,79]][i];f.style.setProperty("--label-top",label[0]+"px");f.style.setProperty("--label-height",label[1]+"px");f.style.setProperty("--label-width",label[2]+"px");
- f.innerHTML='<div class="folder-spine"><img src="assets/folder-'+([1,2,3,4,2][i])+'.svg" alt=""><span>'+pain+'</span></div><div class="folder-detail"><div class="folder-sheet"><div class="tag">'+pain+'</div><h3>'+title+'</h3><p>'+desc+'</p><div class="solution">'+solution+'</div></div></div>';
+ f.innerHTML='<div class="folder-spine"><img src="assets/folder-'+([1,2,3,4,2][i])+'.svg?v=6" alt=""><span>'+pain+'</span></div><div class="folder-detail"><div class="folder-sheet"><div class="tag">'+pain+'</div><h3>'+title+'</h3><p>'+desc+'</p><div class="solution">'+solution+'</div></div></div>';
  f.addEventListener("click",()=>jump(archive,i/4));shelf.append(f);folderEls.push(f);
 });
 let activeFolder=-1;
 function renderArchive(p){
  const pos=p*4,index=Math.round(pos);
  if(index!==activeFolder){activeFolder=index;$("#folder-count").textContent=String(index+1).padStart(2,"0")+" / 05";folderEls.forEach((f,i)=>f.setAttribute("aria-expanded",String(i===index)));}
- let x=19;
  folderEls.forEach((f,i)=>{
    const openness=ease(clamp(1-Math.abs(i-pos))),width=117+openness*617,spine=117*(1-openness);
-   f.style.transform="translate3d("+x+"px,0,0)";
    f.style.setProperty("--folder-visible",width+"px");
    f.style.setProperty("--spine-width",spine+"px");
    f.style.setProperty("--open",openness);
-   const detail=$(".folder-detail",f);detail.style.opacity=String(ease(range(openness,.2,.9)));
-   detail.style.transform="translate3d("+spine+"px,0,0)";
-   x+=width+38;
+   const detail=$(".folder-detail",f);detail.style.opacity=String(openness>0?1:0);
+   const sheet=$(".folder-sheet",f);sheet.style.opacity=String(ease(range(openness,.85,.98)));
  });
 }
 const timelines=new Map([[intro,renderIntro],[office,renderOffice],[cases,renderCases],[evidence,renderEvidence],[archive,renderArchive]]),last=new Map();
@@ -147,10 +144,16 @@ window.addEventListener("resize",resize,{passive:true});resize();
 if(!reduced&&window.gsap&&window.ScrollTrigger&&window.ScrollSmoother){
  gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
  if(ScrollTrigger.isTouch!==1){
-   root.classList.add("smoothing");
-   smoother=ScrollSmoother.create({smooth:2,effects:true,wholePixels:false,onUpdate:self=>render(self.scrollTop(),true)});
-   measure();ScrollTrigger.refresh();requestRender();
-   ScrollTrigger.addEventListener("refresh",()=>{measure();requestRender();});
+   try{
+     root.classList.add("smoothing");
+     smoother=ScrollSmoother.create({smooth:2,effects:true,wholePixels:false,onUpdate:self=>render(self.scrollTop(),true)});
+     measure();ScrollTrigger.refresh();requestRender();
+     ScrollTrigger.addEventListener("refresh",()=>{measure();requestRender();});
+   }catch(error){
+     console.warn("Плавная прокрутка недоступна:",error);
+     smoother?.kill();smoother=null;root.classList.remove("smoothing");
+     sections.forEach(el=>el.firstElementChild.style.removeProperty("transform"));measure();requestRender();
+   }
  }
 }
 $$('a[href^="#"]').forEach(a=>a.addEventListener("click",e=>{const target=$(a.getAttribute("href"));if(smoother&&target){e.preventDefault();smoother.scrollTo(target,true,"top top");history.replaceState(null,"",a.getAttribute("href"));}}));

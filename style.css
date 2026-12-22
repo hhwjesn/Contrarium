@@ -166,3 +166,21 @@ dialog input[type=email]{background:var(--dark);border-color:var(--light)}
 .faq summary span:before,.faq summary span:after{background:currentColor}
 @media(max-width:800px){.faq{padding:55px 20px}}
 @media(prefers-reduced-motion:reduce){.cta:hover,.cta:focus-visible{animation:none}}
+
+/* Стабильная геометрия, без обрезания текста в статичных состояниях. */
+.intro-lines{top:230px;height:278px}
+.intro-lines p{top:auto;bottom:0;line-height:1.04}
+.paper-main{left:522px;top:153px;width:467px;height:149px;transform-origin:center}
+.folder-shelf{display:flex;align-items:flex-end;justify-content:center;gap:38px;contain:layout}
+.folder{position:relative;left:auto;bottom:auto;display:flex;align-items:flex-end;width:var(--folder-visible,117px);overflow:hidden;clip-path:none;will-change:auto}
+.folder-spine{position:relative;left:auto;bottom:auto;width:var(--spine-width,117px);flex:0 0 var(--spine-width,117px);clip-path:none;overflow:hidden}
+.folder-spine span{left:58.5px}
+.folder-detail{position:relative;left:auto;bottom:auto;flex:0 0 calc(var(--open,0)*734px);width:calc(var(--open,0)*734px);min-width:0;clip-path:none;transform:none;will-change:auto}
+.folder-sheet{opacity:0}
+.case-cover{position:relative;isolation:isolate;transition:background .3s ease}
+.case-cover.has-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,var(--light),var(--green) 48%,var(--purple));mix-blend-mode:color;opacity:0;pointer-events:none;transition:opacity .3s ease}
+.case-card:hover .case-cover.has-photo::after,.case-card:focus-within .case-cover.has-photo::after{opacity:.9}
+.case-card:nth-child(n):hover .case-cover:not(.has-photo),.case-card:nth-child(n):focus-within .case-cover:not(.has-photo){background:linear-gradient(150deg,var(--light),var(--green) 43%,var(--purple) 140%)}
+.case-card:nth-child(n):hover .case-cover:not(.has-photo) svg,.case-card:nth-child(n):focus-within .case-cover:not(.has-photo) svg{color:var(--dark)}
+.case-nav button:hover:after,.case-nav button:focus-visible:after{background:linear-gradient(90deg,var(--light),var(--green),var(--purple));opacity:1}
+.hero-handle:hover img{filter:drop-shadow(0 0 5px var(--purple))}
