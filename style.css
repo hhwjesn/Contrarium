@@ -2110,3 +2110,55 @@ dialog input[type="email"] {
     display: none;
   }
 }
+
+/* Интерфейс монитора */
+.screen-top {
+  position: relative;
+  z-index: 1;
+  padding: 0 19px;
+  gap: 27px;
+  border-color: rgba(51, 51, 51, .28);
+}
+.screen-top strong span { color: #8500C9; }
+.screen-status { color: #333333; font-size: 17px; }
+.screen-aside {
+  position: absolute;
+  left: 475px;
+  right: 24px;
+  top: 198px;
+  border-left: 1px solid rgba(51, 51, 51, .3);
+  padding-left: 22px;
+  font-size: 18px;
+}
+.screen-aside p { color: #333333; opacity: .7; margin: 0 0 22px; }
+.screen-aside h3 { font-weight: 400; font-size: 24px; margin: 0 0 12px; }
+.screen-aside span {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid rgba(51, 51, 51, .25);
+  padding: 13px 0;
+}
+.screen-aside b { font-weight: 400; color: #8500C9; }
+
+/* Карточки — внешние ссылки, прежний скролл и hover */
+a.case-card { text-decoration: none; color: inherit; cursor: pointer; }
+a.case-card:focus-visible { outline: 2px solid #01F0BD; outline-offset: -3px; }
+
+/* Frame 86 — компактный подвал */
+footer.footer-simple {
+  min-height: 196px;
+  padding: 90px 24px 24px;
+  background: #333333;
+  color: #C7FFFF;
+  border: 0;
+}
+.footer-simple-row { display: flex; align-items: center; justify-content: space-between; gap: 24px; font-size: 20px; }
+.footer-simple-row p { margin: 0; font-size: inherit; }
+.footer-simple-row nav { display: flex; width: min(686px, 49vw); justify-content: space-between; gap: 20px; }
+.footer-privacy { display: inline-block; font-size: 14px; margin-top: 27px; opacity: .72; }
+@media (max-width: 800px) {
+  footer.footer-simple { padding: 36px 20px 24px; }
+  .footer-simple-row { align-items: flex-start; flex-direction: column; }
+  .footer-simple-row nav { width: 100%; flex-wrap: wrap; justify-content: flex-start; gap: 14px 24px; }
+}

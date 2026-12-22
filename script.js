@@ -311,16 +311,52 @@
     })
   }
   const caseData = [
-    ["198", "Неопознанные объекты в небе"],
-    ["204", "Необычные атмосферные явления"],
-    ["216", "Загадки архивных записей"],
-    ["231", "Неизвестные сигналы"],
-    ["242", "Истории тайных обществ"],
-    ["257", "Необъяснимые наблюдения"],
-    ["260", "Городские легенды"],
-    ["271", "Потерянные свидетельства"],
-    ["282", "Неразгаданные шифры"]
-  ]
+    [
+        "01",
+        "Читать на Дзене",
+        "https://dzen.ru/a/ath95jGOnjkU8ZzI?share_to=link"
+    ],
+    [
+        "02",
+        "Читать на Дзене",
+        "https://dzen.ru/a/atkRxAjavwEFAieK?share_to=link"
+    ],
+    [
+        "03",
+        "Читать на Дзене",
+        "https://dzen.ru/a/atog-UDDrQ5_each?share_to=link"
+    ],
+    [
+        "04",
+        "Читать на Дзене",
+        "https://dzen.ru/b/atqRS-k2jUotGz_8?share_to=link"
+    ],
+    [
+        "05",
+        "Читать на Дзене",
+        "https://dzen.ru/a/at-kG5XnO2bSJ-ca?share_to=link"
+    ],
+    [
+        "06",
+        "Читать на Дзене",
+        "https://dzen.ru/a/avSA1ma0T2ZFlBKb?share_to=link"
+    ],
+    [
+        "07",
+        "Читать на Дзене",
+        "https://dzen.ru/a/ayhDxd8YyEl9iHjv?share_to=link"
+    ],
+    [
+        "08",
+        "Читать на Дзене",
+        "https://dzen.ru/a/ayhJWwhDUWdkz6Xm?share_to=link"
+    ],
+    [
+        "09",
+        "Читать на Дзене",
+        "https://dzen.ru/a/ayhNOvMoqnY25xId?share_to=link"
+    ]
+]
   const motifs = [
     '<ellipse cx="225" cy="125" rx="150" ry="66"/><ellipse cx="225" cy="125" rx="114" ry="44"/><circle cx="225" cy="125" r="18"/><path d="M75 125H375M225 33V221"/>',
     '<path d="M35 165Q80 52 140 144T250 133T410 120M35 180Q95 74 160 160T275 151T410 140M35 197Q100 96 165 176T290 167T410 158"/><circle cx="334" cy="72" r="30"/>',
@@ -334,31 +370,26 @@
   ]
   const cards = $("#cards"),
     cases = $("#cases")
-  caseData.forEach(([num, title], i) => {
+  caseData.forEach(([num, title, url], i) => {
     if (i % 3 === 0) {
       const row = document.createElement("div")
       row.className = "cards-row"
       cards.append(row)
     }
-    const article = document.createElement("article")
+    const article = document.createElement("a")
     article.className = "case-card"
+    article.href = url
+    article.target = "_blank"
+    article.rel = "noopener noreferrer"
+    article.setAttribute("aria-label", "Материал " + num + " — читать на Дзене (новая вкладка)")
     article.innerHTML =
       '<div class="case-cover" aria-hidden="true"><svg viewBox="0 0 450 255" fill="none" stroke="currentColor" stroke-width="1.25">' +
       motifs[i] +
-      '</svg></div><div class="case-copy"><small>Дело №' +
+      '</svg></div><div class="case-copy"><small>Материал ' +
       num +
       "</small><h3>" +
       title +
       "</h3></div>"
-    if (i < 3) {
-      $(".case-cover", article).classList.add("has-photo")
-      const img = new Image()
-      img.src = "assets/case-" + (i + 1) + ".png"
-      img.alt = ""
-      img.width = 451
-      img.height = 205
-      $(".case-cover", article).replaceChildren(img)
-    }
     cards.lastElementChild.append(article)
   })
   const caseButtons = $$(".case-nav button")
@@ -673,7 +704,7 @@
   })
   form.addEventListener("submit", async (e) => {
     e.preventDefault()
-    const endpoint = window.CONTRARIUM_FORM_ENDPOINT
+    const endpoint = window.CONTRARIUM_FORM_ENDPOINT || form.action
     const submit = $("button[type=submit]", form)
     if (
       !endpoint ||
@@ -686,17 +717,27 @@
       status.textContent = "Для отправки откройте сайт через HTTP или HTTPS."
       return
     }
+    if (submit.disabled || !form.reportValidity()) return
     submit.disabled = true
     status.textContent = "Отправляем…"
     try {
+      const data = new FormData(form)
+      const params = new URLSearchParams(location.search)
+      for (const key of ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"]) {
+        if (params.get(key)) data.set(key, params.get(key))
+      }
       const result = await fetch(endpoint, {
         method: "POST",
-        body: new FormData(form),
+        body: data,
         headers: { Accept: "application/json" }
       })
       if (!result.ok) throw Error("submit")
       status.textContent = "Спасибо! Заявка отправлена."
       form.reset()
+      // Метрика получает только событие, без адреса почты.
+      try {
+        if (typeof window.ym === "function") window.ym(115283996, "reachGoal", "email_submit")
+      } catch { /* Отправка формы уже успешна. */ }
     } catch {
       status.textContent = "Не удалось отправить. Попробуйте ещё раз позже."
     } finally {
