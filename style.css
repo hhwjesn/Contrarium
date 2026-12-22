@@ -2182,3 +2182,38 @@ footer.footer-simple {
   .footer-simple-row nav { width: 100%; display: flex; flex-wrap: wrap; gap: 14px 24px; }
   .footer-privacy { position: static; margin-top: 24px; }
 }
+
+/* Обложки Дзена и длинные заголовки */
+.case-cover.has-photo {
+  overflow: hidden;
+}
+.case-cover.has-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1);
+  transition: filter .35s ease;
+}
+.case-card:hover .case-cover.has-photo img,
+.case-card:focus-within .case-cover.has-photo img {
+  filter: grayscale(0);
+}
+/* В цвете показываем оригинал, без наложения оттенка */
+.case-cover.has-photo::after {
+  display: none;
+}
+.case-copy {
+  padding: 8px 16px 10px;
+}
+.case-copy small {
+  display: block;
+  font-size: 15px;
+  line-height: 1;
+}
+.case-copy h3 {
+  font-size: 22px;
+  margin-top: 6px;
+  line-height: 1.1;
+  overflow-wrap: break-word;
+}

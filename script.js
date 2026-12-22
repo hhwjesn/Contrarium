@@ -313,61 +313,50 @@
   const caseData = [
     [
         "01",
-        "Читать на Дзене",
+        "Создайте себе прибавочную стоимость: перестаньте делегировать мышление",
         "https://dzen.ru/a/aynEmcVUt1KH6SoV"
     ],
     [
         "02",
-        "Читать на Дзене",
+        "Информационный пузырь: вам не запрещают думать, вам просто не показывают, о чём думать",
         "https://dzen.ru/a/ayhNOvMoqnY25xId"
     ],
     [
         "03",
-        "Читать на Дзене",
+        "Как вычислить рептилоида: чек-лист из 7 признаков",
         "https://dzen.ru/a/ayhJWwhDUWdkz6Xm"
     ],
     [
         "04",
-        "Читать на Дзене",
+        "А вы когда-нибудь задумывались, что будет с человеком если он узнает ВСЁ?",
         "https://dzen.ru/a/ayhDxd8YyEl9iHjv"
     ],
     [
         "05",
-        "Читать на Дзене",
+        "В пустыне запустили лазерные станции, которые ищут сигналы инопланетян",
         "https://dzen.ru/a/avSA1ma0T2ZFlBKb"
     ],
     [
         "06",
-        "Читать на Дзене",
+        "НЛО с щупальцами замечено у военной базы США на Аляске",
         "https://dzen.ru/a/at-kG5XnO2bSJ-ca"
     ],
     [
         "07",
-        "Читать на Дзене",
+        "Теория про птиц-дронов оказалась правдой",
         "https://dzen.ru/a/atog-UDDrQ5_each"
     ],
     [
         "08",
-        "Читать на Дзене",
+        "Что на самом деле спрятано под аэропортом Денвера?",
         "https://dzen.ru/a/atkRxAjavwEFAieK"
     ],
     [
         "09",
-        "Читать на Дзене",
+        "Нами управляют через 25-й кадр и экраны",
         "https://dzen.ru/a/ath95jGOnjkU8ZzI"
     ]
 ]
-  const motifs = [
-    '<ellipse cx="225" cy="125" rx="150" ry="66"/><ellipse cx="225" cy="125" rx="114" ry="44"/><circle cx="225" cy="125" r="18"/><path d="M75 125H375M225 33V221"/>',
-    '<path d="M35 165Q80 52 140 144T250 133T410 120M35 180Q95 74 160 160T275 151T410 140M35 197Q100 96 165 176T290 167T410 158"/><circle cx="334" cy="72" r="30"/>',
-    '<rect x="134" y="37" width="182" height="184"/><path d="M162 78H289M162 96H289M162 114H270M162 159H289M162 177H253M162 195H285"/><path d="M35 125H112M339 125H415"/>',
-    '<path d="M30 130H90L105 94L128 194L150 57L177 167L195 108L220 130H258L280 69L310 177L333 119L365 130H420"/><circle cx="225" cy="130" r="96" stroke-dasharray="3 7"/>',
-    '<circle cx="225" cy="130" r="97"/><path d="M225 45L318 201H132Z"/><circle cx="225" cy="142" r="24"/><path d="M124 130H326"/>',
-    '<circle cx="225" cy="130" r="90"/><circle cx="225" cy="130" r="50"/><path d="M225 13V246M108 130H342M145 50L305 211M305 50L145 211"/>',
-    '<path d="M100 217V105H166V217M166 217V60H229V217M229 217V122H290V217M290 217V85H350V217M70 217H380"/><circle cx="310" cy="48" r="20"/>',
-    '<rect x="125" y="44" width="200" height="172"/><path d="M148 188L191 125L219 147L271 92L304 188ZM148 64H303"/><circle cx="173" cy="92" r="15"/>',
-    '<path d="M125 68H325V192H125Z M145 91H305M145 111H305M145 131H305M145 151H305M145 171H305" stroke-dasharray="12 7"/><path d="M225 36V220"/>'
-  ]
   const cards = $("#cards"),
     cases = $("#cases")
   caseData.forEach(([num, title, url], i) => {
@@ -381,15 +370,24 @@
     article.href = url
     article.target = "_blank"
     article.rel = "noopener noreferrer"
-    article.setAttribute("aria-label", "Материал " + num + " — читать на Дзене (новая вкладка)")
-    article.innerHTML =
-      '<div class="case-cover" aria-hidden="true"><svg viewBox="0 0 450 255" fill="none" stroke="currentColor" stroke-width="1.25">' +
-      motifs[i] +
-      '</svg></div><div class="case-copy"><small>Материал ' +
-      num +
-      "</small><h3>" +
-      title +
-      "</h3></div>"
+    article.setAttribute("aria-label", title + " — читать на Дзене (новая вкладка)")
+    const cover = document.createElement("div")
+    cover.className = "case-cover has-photo"
+    const image = new Image()
+    image.src = "assets/dzen-" + (i + 1) + ".webp"
+    image.alt = ""
+    image.width = 451
+    image.height = 205
+    image.decoding = "async"
+    cover.append(image)
+    const copy = document.createElement("div")
+    copy.className = "case-copy"
+    const label = document.createElement("small")
+    label.textContent = "Материал " + num
+    const heading = document.createElement("h3")
+    heading.textContent = title
+    copy.append(label, heading)
+    article.append(cover, copy)
     cards.lastElementChild.append(article)
   })
   const caseButtons = $$(".case-nav button")
