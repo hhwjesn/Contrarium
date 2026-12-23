@@ -13,6 +13,7 @@
   const sections = $$(".scene")
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches
   const viewport = () => window.innerHeight
+  let mobile = false
   let scheduled = false,
     smoother = null,
     layout = new Map(),
@@ -37,14 +38,19 @@
   function resize() {
     const w = document.documentElement.clientWidth,
       h = viewport(),
-      s = Math.min(w / 1440, h / 800)
+      base = w <= 900 && h > w ? 480 : 1440,
+      s = Math.min(w / base, h / 800)
+    mobile = base === 480
+    root.classList.toggle("mobile-layout", mobile)
     root.style.setProperty("--scale", s)
-    root.style.setProperty("--cx", (w - 1440 * s) / 2 + "px")
+    root.style.setProperty("--cx", (w - base * s) / 2 + "px")
     root.style.setProperty("--cy", (h - 800 * s) / 2 + "px")
     root.style.setProperty("--vh", h + "px")
     sections.forEach((el) => {
-      el.style.height = h * (1 + Number(el.dataset.length)) + "px"
+      el.style.height = h * (1 + (mobile && el.id === "cases" ? 8 : Number(el.dataset.length))) + "px"
     })
+    alignPortalBeam()
+    last.clear()
     measure()
     if (smoother) ScrollTrigger.refresh()
     requestRender()
@@ -162,8 +168,8 @@
     )
   }
   alignPortalBeam()
-  window.addEventListener("resize", alignPortalBeam)
-  document.fonts?.ready.then(alignPortalBeam)
+  
+  document.fonts?.ready.then(() => { alignPortalBeam(); last.clear(); renderedY = NaN; requestRender(); })
   function renderIntro(p) {
     p = clamp(p)
     const n = phrases.length
@@ -216,6 +222,19 @@
       phrase.style.visibility = visible ? "visible" : "hidden"
       phrase.setAttribute("aria-hidden", String(!visible))
       if (!visible) return
+      const words = $(".word", phrase)
+      if (mobile) {
+        words.forEach((word,j) => {
+          const delay = .10*j/Math.max(1,words.length-1);
+          const motion = i===outgoing ? range(t,.16,.86) : outgoing>=0 ? range(t,.45,1) : t;
+          const v=ease(clamp((motion-delay)/.90));
+          const y=i===outgoing ? -620*v**1.6 : i===incoming ? 620*(1-v) : 0;
+          const x=i===outgoing ? (216-word.offsetLeft-word.offsetWidth/2)*v*v : 0;
+          word.style.transform=`translate3d(${x}px,${y}px,0) scale(${i===outgoing?1-.75*v*v:1})`;
+        });
+        return;
+      }
+      words.forEach(word=>word.style.transform="");
       chars[i].forEach((letter, j) => {
         const delay = (0.12 * j) / Math.max(1, chars[i].length - 1)
         let x = 0,
@@ -287,8 +306,8 @@
       cross = ease(range(p, 0.18, 0.31))
     room.style.transform =
       "translateY(" + -124 * z + "px) scale(" + mix(1, 11.1, z) + ")"
-    room.style.opacity = String(1 - cross)
-    room.style.visibility = cross === 1 ? "hidden" : "visible"
+    room.style.opacity = String(mobile && cross > 0 ? 0 : 1 - cross)
+    room.style.visibility = (mobile ? cross > 0 : cross === 1) ? "hidden" : "visible"
     monitor.style.visibility = cross > 0 ? "visible" : "hidden"
     monitor.style.opacity = String(cross)
     monitor.style.transform = "scale(" + mix(0.66, 1, cross) + ")"
@@ -311,54 +330,83 @@
     })
   }
   const caseData = [
-    ["198", "Неопознанные объекты в небе"],
-    ["204", "Необычные атмосферные явления"],
-    ["216", "Загадки архивных записей"],
-    ["231", "Неизвестные сигналы"],
-    ["242", "Истории тайных обществ"],
-    ["257", "Необъяснимые наблюдения"],
-    ["260", "Городские легенды"],
-    ["271", "Потерянные свидетельства"],
-    ["282", "Неразгаданные шифры"]
-  ]
-  const motifs = [
-    '<ellipse cx="225" cy="125" rx="150" ry="66"/><ellipse cx="225" cy="125" rx="114" ry="44"/><circle cx="225" cy="125" r="18"/><path d="M75 125H375M225 33V221"/>',
-    '<path d="M35 165Q80 52 140 144T250 133T410 120M35 180Q95 74 160 160T275 151T410 140M35 197Q100 96 165 176T290 167T410 158"/><circle cx="334" cy="72" r="30"/>',
-    '<rect x="134" y="37" width="182" height="184"/><path d="M162 78H289M162 96H289M162 114H270M162 159H289M162 177H253M162 195H285"/><path d="M35 125H112M339 125H415"/>',
-    '<path d="M30 130H90L105 94L128 194L150 57L177 167L195 108L220 130H258L280 69L310 177L333 119L365 130H420"/><circle cx="225" cy="130" r="96" stroke-dasharray="3 7"/>',
-    '<circle cx="225" cy="130" r="97"/><path d="M225 45L318 201H132Z"/><circle cx="225" cy="142" r="24"/><path d="M124 130H326"/>',
-    '<circle cx="225" cy="130" r="90"/><circle cx="225" cy="130" r="50"/><path d="M225 13V246M108 130H342M145 50L305 211M305 50L145 211"/>',
-    '<path d="M100 217V105H166V217M166 217V60H229V217M229 217V122H290V217M290 217V85H350V217M70 217H380"/><circle cx="310" cy="48" r="20"/>',
-    '<rect x="125" y="44" width="200" height="172"/><path d="M148 188L191 125L219 147L271 92L304 188ZM148 64H303"/><circle cx="173" cy="92" r="15"/>',
-    '<path d="M125 68H325V192H125Z M145 91H305M145 111H305M145 131H305M145 151H305M145 171H305" stroke-dasharray="12 7"/><path d="M225 36V220"/>'
-  ]
+    [
+        "01",
+        "Создайте себе прибавочную стоимость: перестаньте делегировать мышление",
+        "https://dzen.ru/a/aynEmcVUt1KH6SoV"
+    ],
+    [
+        "02",
+        "Информационный пузырь: вам не запрещают думать, вам просто не показывают, о чём думать",
+        "https://dzen.ru/a/ayhNOvMoqnY25xId"
+    ],
+    [
+        "03",
+        "Как вычислить рептилоида: чек-лист из 7 признаков",
+        "https://dzen.ru/a/ayhJWwhDUWdkz6Xm"
+    ],
+    [
+        "04",
+        "А вы когда-нибудь задумывались, что будет с человеком если он узнает ВСЁ?",
+        "https://dzen.ru/a/ayhDxd8YyEl9iHjv"
+    ],
+    [
+        "05",
+        "В пустыне запустили лазерные станции, которые ищут сигналы инопланетян",
+        "https://dzen.ru/a/avSA1ma0T2ZFlBKb"
+    ],
+    [
+        "06",
+        "НЛО с щупальцами замечено у военной базы США на Аляске",
+        "https://dzen.ru/a/at-kG5XnO2bSJ-ca"
+    ],
+    [
+        "07",
+        "Теория про птиц-дронов оказалась правдой",
+        "https://dzen.ru/a/atog-UDDrQ5_each"
+    ],
+    [
+        "08",
+        "Что на самом деле спрятано под аэропортом Денвера?",
+        "https://dzen.ru/a/atkRxAjavwEFAieK"
+    ],
+    [
+        "09",
+        "Нами управляют через 25-й кадр и экраны",
+        "https://dzen.ru/a/ath95jGOnjkU8ZzI"
+    ]
+]
   const cards = $("#cards"),
     cases = $("#cases")
-  caseData.forEach(([num, title], i) => {
+  caseData.forEach(([num, title, url], i) => {
     if (i % 3 === 0) {
       const row = document.createElement("div")
       row.className = "cards-row"
       cards.append(row)
     }
-    const article = document.createElement("article")
+    const article = document.createElement("a")
     article.className = "case-card"
-    article.innerHTML =
-      '<div class="case-cover" aria-hidden="true"><svg viewBox="0 0 450 255" fill="none" stroke="currentColor" stroke-width="1.25">' +
-      motifs[i] +
-      '</svg></div><div class="case-copy"><small>Дело №' +
-      num +
-      "</small><h3>" +
-      title +
-      "</h3></div>"
-    if (i < 3) {
-      $(".case-cover", article).classList.add("has-photo")
-      const img = new Image()
-      img.src = "assets/case-" + (i + 1) + ".png"
-      img.alt = ""
-      img.width = 451
-      img.height = 205
-      $(".case-cover", article).replaceChildren(img)
-    }
+    article.href = url
+    article.target = "_blank"
+    article.rel = "noopener noreferrer"
+    article.setAttribute("aria-label", title + " — читать на Дзене (новая вкладка)")
+    const cover = document.createElement("div")
+    cover.className = "case-cover has-photo"
+    const image = new Image()
+    image.src = "assets/dzen-" + (i + 1) + ".webp"
+    image.alt = ""
+    image.width = 451
+    image.height = 205
+    image.decoding = "async"
+    cover.append(image)
+    const copy = document.createElement("div")
+    copy.className = "case-copy"
+    const label = document.createElement("small")
+    label.textContent = "Материал " + num
+    const heading = document.createElement("h3")
+    heading.textContent = title
+    copy.append(label, heading)
+    article.append(cover, copy)
     cards.lastElementChild.append(article)
   })
   const caseButtons = $$(".case-nav button")
@@ -367,7 +415,23 @@
   )
   function renderCases(p) {
     const v = range(p, 0.04, 0.96)
-    cards.style.transform = "translate3d(" + -2824 * v + "px,0,0)"
+    const items=$(".case-card",cards);
+    if(mobile){
+      const pos=v*(items.length-1);
+      items.forEach((card,i)=>{
+        const d=i-pos, a=Math.abs(d);
+        const y=Math.sign(d)*(Math.min(a,1)*190+Math.max(0,a-1)*45);
+        card.style.transform="translate3d(0,"+y+"px,0) scale("+Math.max(.66,1-a*.10)+")";
+        card.style.zIndex=String(20-Math.round(a*2));
+        card.style.opacity=String(clamp(1-a*.18));
+        card.style.visibility=a>3.1?"hidden":"visible";
+        card.style.pointerEvents=a<.5?"auto":"none";
+        card.tabIndex=a<.5?0:-1;
+      });
+    }else{
+      cards.style.transform="translate3d("+(-2824*v)+"px,0,0)";
+      items.forEach(card=>{for(const key of ["transform","z-index","opacity","visibility","pointer-events"])card.style.removeProperty(key);card.removeAttribute("tabindex");});
+    }
     caseButtons.forEach((btn, i) =>
       btn.classList.toggle("active", i === Math.round(v * 2))
     )
@@ -424,10 +488,10 @@
     drawer.style.visibility = lift >= 1 ? "hidden" : "visible"
     note.disabled = p < 0.19 || p > 0.36
     mainPaper.style.opacity = String(ease(range(p, 0.025, 0.17)))
-    mainPaper.style.left = mix(522, 515, lift) + "px"
+    mainPaper.style.left = (mobile ? 20 : mix(522, 515, lift)) + "px"
     mainPaper.style.top = mix(153, 147, lift) + "px"
-    mainPaper.style.width = mix(467, 468, lift) + "px"
-    mainPaper.style.height = mix(149, 571, lift) + "px"
+    mainPaper.style.width = (mobile ? 440 : mix(467, 468, lift)) + "px"
+    mainPaper.style.height = mix(149, mobile ? 610 : 571, lift) + "px"
     mainPaper.style.transform = "rotate(" + 2 * lift + "deg)"
     $(".note-art").style.opacity = String(1 - lift)
     paperCopy.style.opacity = String(ease(range(lift, 0.42, 1)))
@@ -436,7 +500,7 @@
       el.style.visibility = v === 0 ? "hidden" : "visible"
       el.style.transform =
         "translate(" +
-        dx * v +
+        (mobile ? dx * .25 : dx) * v +
         "px," +
         mix(900, 0, v) +
         "px) rotate(" +
@@ -540,9 +604,9 @@
       f.style.setProperty("--spine-width", spine + "px")
       f.style.setProperty("--open", openness)
       const detail = $(".folder-detail", f)
-      detail.style.opacity = String(openness > 0 ? 1 : 0)
+      detail.style.opacity = String(mobile ? ease(range(openness,0,.4)) : (openness > 0 ? 1 : 0))
       const sheet = $(".folder-sheet", f)
-      sheet.style.opacity = String(ease(range(openness, 0.85, 0.98)))
+      sheet.style.opacity = String(mobile ? ease(range(openness,.25,.75)) : ease(range(openness, 0.85, 0.98)))
     })
   }
   const timelines = new Map([
@@ -590,7 +654,11 @@
     },
     { passive: true }
   )
-  window.addEventListener("resize", resize, { passive: true })
+  let resizeTimer
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer)
+    resizeTimer = setTimeout(resize, 120)
+  }, { passive: true })
   resize()
   if (
     !reduced &&
@@ -599,7 +667,7 @@
     window.ScrollSmoother
   ) {
     gsap.registerPlugin(ScrollTrigger, ScrollSmoother)
-    if (ScrollTrigger.isTouch !== 1) {
+    if (!mobile && ScrollTrigger.isTouch !== 1) {
       try {
         root.classList.add("smoothing")
         smoother = ScrollSmoother.create({
@@ -673,7 +741,7 @@
   })
   form.addEventListener("submit", async (e) => {
     e.preventDefault()
-    const endpoint = window.CONTRARIUM_FORM_ENDPOINT
+    const endpoint = window.CONTRARIUM_FORM_ENDPOINT || form.action
     const submit = $("button[type=submit]", form)
     if (
       !endpoint ||
@@ -686,17 +754,27 @@
       status.textContent = "Для отправки откройте сайт через HTTP или HTTPS."
       return
     }
+    if (submit.disabled || !form.reportValidity()) return
     submit.disabled = true
     status.textContent = "Отправляем…"
     try {
+      const data = new FormData(form)
+      const params = new URLSearchParams(location.search)
+      for (const key of ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"]) {
+        if (params.get(key)) data.set(key, params.get(key))
+      }
       const result = await fetch(endpoint, {
         method: "POST",
-        body: new FormData(form),
+        body: data,
         headers: { Accept: "application/json" }
       })
       if (!result.ok) throw Error("submit")
       status.textContent = "Спасибо! Заявка отправлена."
       form.reset()
+      // Метрика получает только событие, без адреса почты.
+      try {
+        if (typeof window.ym === "function") window.ym(115283996, "reachGoal", "email_submit")
+      } catch { /* Отправка формы уже успешна. */ }
     } catch {
       status.textContent = "Не удалось отправить. Попробуйте ещё раз позже."
     } finally {

@@ -43,14 +43,14 @@
     <!-- /Yandex.Metrika counter -->
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Contrarium — исследуйте то, что скрыто</title>
-    <link rel="stylesheet" href="style.css?v=11" />
+    <link rel="stylesheet" href="style.css?v=16" />
     <link rel="preload" href="assets/комната-3й-экран.svg" as="image" />
     <link rel="preload" href="assets/приближенный-комп.svg" as="image" />
-    <script src="config.js?v=6" defer></script>
+    <script src="config.js?v=7" defer></script>
     <script src="vendor/gsap.min.js" defer></script>
     <script src="vendor/ScrollTrigger.min.js" defer></script>
     <script src="vendor/ScrollSmoother.min.js" defer></script>
-    <script src="script.js?v=11" defer></script>
+    <script src="script.js?v=16" defer></script>
   </head>
   <body>
     <noscript
@@ -91,8 +91,8 @@
                 </button>
                 <header class="topbar">
                   <nav aria-label="Основное меню">
-                    <a href="#intro">О нас</a><a href="#archive">Архив</a
-                    ><a href="#cases">Для кого</a><a href="#faq">Faq</a>
+                    <a href="#intro">О нас</a><a href="#cases">Архив</a>
+                    <a href="#archive">Возможности</a><a href="#faq">Faq</a>
                   </nav>
                 </header>
                 <div class="hero-caption">
@@ -142,6 +142,11 @@
                     alt=""
                   />
                   <article class="screen">
+                    <div class="screen-top" aria-hidden="true">
+                      <strong>Contrarium<span>.</span></strong>
+                      
+                      <span class="screen-status">⌕ &nbsp; Поиск</span>
+                    </div>
                     <div class="screen-article">
                       <h2>
                         Устали собирать нужную информацию по кускам в
@@ -159,6 +164,13 @@
                           интересуется конспирологией.
                         </p>
                       </div>
+                      <aside class="screen-aside" aria-hidden="true">
+                        
+                        <h3>Материалы архива</h3>
+                        <span>Разборы и статьи</span>
+                        <span>Пользовательские гипотезы</span>
+                        <span>Источники и заметки</span>
+                      </aside>
                     </div>
                   </article>
                 </div>
@@ -211,8 +223,7 @@
                       выкачивающий что-то из-за пределов нашего измерения.
                     </p>
                     <small
-                      >Пример пользовательской гипотезы · не подтверждённый
-                      факт</small
+                      >Пример пользовательской гипотезы</small
                     >
                   </div>
                 </article>
@@ -227,8 +238,7 @@
                     этот отрезок был искусственно вписан в коллективную память.
                   </p>
                   <small
-                    >Пример пользовательской гипотезы · не подтверждённый
-                    факт</small
+                    >Пример пользовательской гипотезы</small
                   >
                 </article>
                 <article class="paper paper-next" id="paper-three">
@@ -241,8 +251,7 @@
                     Восток.
                   </p>
                   <small
-                    >Пример пользовательской гипотезы · не подтверждённый
-                    факт</small
+                    >Пример пользовательской гипотезы</small
                   >
                 </article>
                 <div id="tapes" aria-hidden="true"></div>
@@ -327,125 +336,50 @@
                   </p>
                   <button class="cta" data-subscribe>Подписаться ⟶</button>
                 </div>
-                <svg
-                  class="subscribe-orbit"
-                  viewBox="0 0 480 480"
-                  aria-hidden="true"
-                >
+                <svg class="subscribe-sign" viewBox="0 0 413 418" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="none">
                   <defs>
-                    <linearGradient id="eye-iris" x1="0" y1="0" x2="1" y2="1">
-                      <stop stop-color="#C7FFFF" />
-                      <stop offset=".48" stop-color="#01F0BD" />
-                      <stop offset="1" stop-color="#8500C9" />
-                    </linearGradient>
-                  </defs>
-                  <circle
-                    cx="240"
-                    cy="240"
-                    r="220"
-                    fill="none"
-                    stroke="#333333"
-                    stroke-width="1"
-                    opacity=".45"
-                  />
-                  <g
-                    class="orbit-ring"
-                    style="--period: 38s; --direction: normal"
-                    fill="none"
-                    stroke="#333333"
-                  >
-                    <circle
-                      cx="240"
-                      cy="240"
-                      r="204"
-                      stroke-width="2"
-                      stroke-dasharray="2 12"
-                    />
-                    <path
-                      d="M240 36A204 204 0 0 1 444 240M240 444A204 204 0 0 1 36 240"
-                      stroke-width="9"
-                    />
-                    <circle cx="240" cy="36" r="5" fill="#333333" />
-                    <circle cx="240" cy="444" r="5" fill="#333333" />
+<linearGradient id="paint0_linear_32_400" x1="206" y1="107" x2="206" y2="312" gradientUnits="userSpaceOnUse">
+<stop stop-color="#01F0BD"/>
+<stop offset="0.504825" stop-color="#C7FFFF"/>
+<stop offset="1" stop-color="#01F0BD"/>
+</linearGradient>
+</defs>
+
+                  <path d="M135.5 313L139.208 301.646L204.964 231.76H208.589L276.416 301.646L277.5 313H309.084L227.5 214.677L230.335 165.497L287.289 124.601L308.622 105H290.5L280.558 119.424L217.391 154.109L211.178 144.273L217.391 129.26L202.893 114.765L187.36 129.26L197.716 144.273L192.538 154.109L175.97 147.896L129.888 119.424L123.5 105H103.307L119.533 124.601L175.97 165.497L185.807 214.677L103.399 313H135.5Z" fill="url(#paint0_linear_32_400)"/>
+
+                  <g class="sign-rotor">
+                    <path d="M280.5 134.5L206 209M206 209L132.5 282.5M206 209L131.5 134.5M206 209L280 283" stroke-width="2" stroke="#C7FFFF"/>
+<mask id="stroke0_32_400" fill="white">
+<path d="M206.5 5L385.334 314.75H27.6658L206.5 5Z"/>
+</mask>
+<path d="M206.5 5L385.334 314.75H27.6658L206.5 5Z" stroke-width="4" stroke="#C7FFFF" mask="url(#stroke0_32_400)"/>
+<mask id="stroke1_32_400" fill="white">
+<path d="M206.5 413L27.6658 103.25L385.334 103.25L206.5 413Z"/>
+</mask>
+<path d="M206.5 413L27.6658 103.25L385.334 103.25L206.5 413Z" stroke-width="4" stroke="#C7FFFF" mask="url(#stroke1_32_400)"/>
+
                   </g>
-                  <g
-                    class="orbit-ring"
-                    style="--period: 52s; --direction: reverse"
-                    fill="none"
-                    stroke="#333333"
-                    stroke-width="1.5"
-                  >
-                    <circle
-                      cx="240"
-                      cy="240"
-                      r="174"
-                      stroke-dasharray="40 12 4 12"
-                    />
-                    <path d="M240 66V83M240 397V414M66 240H83M397 240H414" />
-                  </g>
-                  <path
-                    d="M240 92L392 354H88Z"
-                    fill="none"
-                    stroke="#333333"
-                    stroke-width="2.5"
-                    stroke-linejoin="miter"
-                  />
-                  <path
-                    d="M240 114L373 343H107Z"
-                    fill="none"
-                    stroke="#333333"
-                    stroke-width="1"
-                    opacity=".45"
-                  />
-                  <path
-                    d="M148 245Q240 158 332 245Q240 332 148 245Z"
-                    fill="#C7FFFF"
-                    stroke="#333333"
-                    stroke-width="3"
-                  />
-                  <circle
-                    cx="240"
-                    cy="245"
-                    r="38"
-                    fill="url(#eye-iris)"
-                    stroke="#333333"
-                    stroke-width="2"
-                  />
-                  <circle cx="240" cy="245" r="16" fill="#333333" />
-                  <circle cx="230" cy="235" r="5" fill="#C7FFFF" />
-                  <path
-                    d="M240 185V170M207 194L198 181M273 194L282 181M180 210L167 202M300 210L313 202"
-                    fill="none"
-                    stroke="#333333"
-                    stroke-width="2"
-                  />
                 </svg>
               </div>
             </div>
           </section>
         </main>
-        <footer>
-          <div class="footer-top">
-            <a href="#hero" class="brand">Contrarium<span>.</span></a
-            ><a href="#hero" class="up">Наверх ↑</a>
-          </div>
-          <div class="footer-mid">
-            <p>Исследуйте то, что скрыто.</p>
+        <footer class="footer-simple">
+          <div class="footer-simple-row">
+            <p>Исследуйте то, что скрыто вместе с нами</p>
             <nav aria-label="Подвал">
-              <a href="#intro">О нас</a><a href="#cases">Для кого</a
-              ><a href="#archive">Возможности</a><a href="#faq">FAQ</a>
+              <a href="#intro">О нас</a>
+              <a href="#cases">Архив</a>
+              <a href="#archive">Возможности</a>
+              <a href="#faq">Faq</a>
             </nav>
-            <button data-subscribe class="cta">Присоединиться ↗</button>
           </div>
-          <div class="footer-bottom">
-            <small>© Contrarium 2026</small
-            ><a href="privacy.html">Политика конфиденциальности</a>
-          </div>
+          <a class="footer-privacy" href="privacy.html">Политика конфиденциальности</a>
         </footer>
       </div>
     </div>
     <dialog id="email-dialog">
-      <form id="email-form">
+      <form id="email-form" action="https://formspree.io/f/mkjbprgj" method="POST">
         <button type="button" class="close" aria-label="Закрыть">×</button>
         <h2>Будьте среди первых</h2>
         <p>Оставьте почту, чтобы узнать о запуске Contrarium.</p>
