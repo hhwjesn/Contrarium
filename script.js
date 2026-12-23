@@ -47,7 +47,7 @@
     root.style.setProperty("--cy", (h - 800 * s) / 2 + "px")
     root.style.setProperty("--vh", h + "px")
     sections.forEach((el) => {
-      el.style.height = h * (1 + (mobile && el.id === "cases" ? 8 : Number(el.dataset.length))) + "px"
+      el.style.height = h * (1 + (mobile && el.id === "cases" ? 4 : Number(el.dataset.length))) + "px"
     })
     alignPortalBeam()
     last.clear()
@@ -168,8 +168,8 @@
     )
   }
   alignPortalBeam()
-  
-  document.fonts?.ready.then(() => { alignPortalBeam(); last.clear(); renderedY = NaN; requestRender(); })
+  window.addEventListener("resize", alignPortalBeam)
+  document.fonts?.ready.then(alignPortalBeam)
   function renderIntro(p) {
     p = clamp(p)
     const n = phrases.length
@@ -222,19 +222,6 @@
       phrase.style.visibility = visible ? "visible" : "hidden"
       phrase.setAttribute("aria-hidden", String(!visible))
       if (!visible) return
-      const words = $(".word", phrase)
-      if (mobile) {
-        words.forEach((word,j) => {
-          const delay = .10*j/Math.max(1,words.length-1);
-          const motion = i===outgoing ? range(t,.16,.86) : outgoing>=0 ? range(t,.45,1) : t;
-          const v=ease(clamp((motion-delay)/.90));
-          const y=i===outgoing ? -620*v**1.6 : i===incoming ? 620*(1-v) : 0;
-          const x=i===outgoing ? (216-word.offsetLeft-word.offsetWidth/2)*v*v : 0;
-          word.style.transform=`translate3d(${x}px,${y}px,0) scale(${i===outgoing?1-.75*v*v:1})`;
-        });
-        return;
-      }
-      words.forEach(word=>word.style.transform="");
       chars[i].forEach((letter, j) => {
         const delay = (0.12 * j) / Math.max(1, chars[i].length - 1)
         let x = 0,
@@ -306,8 +293,8 @@
       cross = ease(range(p, 0.18, 0.31))
     room.style.transform =
       "translateY(" + -124 * z + "px) scale(" + mix(1, 11.1, z) + ")"
-    room.style.opacity = String(mobile && cross > 0 ? 0 : 1 - cross)
-    room.style.visibility = (mobile ? cross > 0 : cross === 1) ? "hidden" : "visible"
+    room.style.opacity = String(1 - cross)
+    room.style.visibility = cross === 1 ? "hidden" : "visible"
     monitor.style.visibility = cross > 0 ? "visible" : "hidden"
     monitor.style.opacity = String(cross)
     monitor.style.transform = "scale(" + mix(0.66, 1, cross) + ")"
@@ -415,23 +402,7 @@
   )
   function renderCases(p) {
     const v = range(p, 0.04, 0.96)
-    const items=$(".case-card",cards);
-    if(mobile){
-      const pos=v*(items.length-1);
-      items.forEach((card,i)=>{
-        const d=i-pos, a=Math.abs(d);
-        const y=Math.sign(d)*(Math.min(a,1)*190+Math.max(0,a-1)*45);
-        card.style.transform="translate3d(0,"+y+"px,0) scale("+Math.max(.66,1-a*.10)+")";
-        card.style.zIndex=String(20-Math.round(a*2));
-        card.style.opacity=String(clamp(1-a*.18));
-        card.style.visibility=a>3.1?"hidden":"visible";
-        card.style.pointerEvents=a<.5?"auto":"none";
-        card.tabIndex=a<.5?0:-1;
-      });
-    }else{
-      cards.style.transform="translate3d("+(-2824*v)+"px,0,0)";
-      items.forEach(card=>{for(const key of ["transform","z-index","opacity","visibility","pointer-events"])card.style.removeProperty(key);card.removeAttribute("tabindex");});
-    }
+    cards.style.transform = "translate3d(" + -(mobile ? 3584 : 2824) * v + "px,0,0)"
     caseButtons.forEach((btn, i) =>
       btn.classList.toggle("active", i === Math.round(v * 2))
     )
@@ -604,9 +575,9 @@
       f.style.setProperty("--spine-width", spine + "px")
       f.style.setProperty("--open", openness)
       const detail = $(".folder-detail", f)
-      detail.style.opacity = String(mobile ? ease(range(openness,0,.4)) : (openness > 0 ? 1 : 0))
+      detail.style.opacity = String(mobile ? (i === index ? 1 : 0) : (openness > 0 ? 1 : 0))
       const sheet = $(".folder-sheet", f)
-      sheet.style.opacity = String(mobile ? ease(range(openness,.25,.75)) : ease(range(openness, 0.85, 0.98)))
+      sheet.style.opacity = String(mobile ? (i === index ? 1 : 0) : ease(range(openness, 0.85, 0.98)))
     })
   }
   const timelines = new Map([
