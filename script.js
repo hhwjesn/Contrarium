@@ -13,6 +13,7 @@
   const sections = $$(".scene")
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches
   const viewport = () => window.innerHeight
+  let mobile = false
   let scheduled = false,
     smoother = null,
     layout = new Map(),
@@ -37,14 +38,19 @@
   function resize() {
     const w = document.documentElement.clientWidth,
       h = viewport(),
-      s = Math.min(w / 1440, h / 800)
+      base = w <= 900 && h > w ? 480 : 1440,
+      s = Math.min(w / base, h / 800)
+    mobile = base === 480
+    root.classList.toggle("mobile-layout", mobile)
     root.style.setProperty("--scale", s)
-    root.style.setProperty("--cx", (w - 1440 * s) / 2 + "px")
+    root.style.setProperty("--cx", (w - base * s) / 2 + "px")
     root.style.setProperty("--cy", (h - 800 * s) / 2 + "px")
     root.style.setProperty("--vh", h + "px")
     sections.forEach((el) => {
-      el.style.height = h * (1 + Number(el.dataset.length)) + "px"
+      el.style.height = h * (1 + (mobile && el.id === "cases" ? 4 : Number(el.dataset.length))) + "px"
     })
+    alignPortalBeam()
+    last.clear()
     measure()
     if (smoother) ScrollTrigger.refresh()
     requestRender()
@@ -396,7 +402,7 @@
   )
   function renderCases(p) {
     const v = range(p, 0.04, 0.96)
-    cards.style.transform = "translate3d(" + -2824 * v + "px,0,0)"
+    cards.style.transform = "translate3d(" + -(mobile ? 3584 : 2824) * v + "px,0,0)"
     caseButtons.forEach((btn, i) =>
       btn.classList.toggle("active", i === Math.round(v * 2))
     )
@@ -453,10 +459,10 @@
     drawer.style.visibility = lift >= 1 ? "hidden" : "visible"
     note.disabled = p < 0.19 || p > 0.36
     mainPaper.style.opacity = String(ease(range(p, 0.025, 0.17)))
-    mainPaper.style.left = mix(522, 515, lift) + "px"
+    mainPaper.style.left = (mobile ? 20 : mix(522, 515, lift)) + "px"
     mainPaper.style.top = mix(153, 147, lift) + "px"
-    mainPaper.style.width = mix(467, 468, lift) + "px"
-    mainPaper.style.height = mix(149, 571, lift) + "px"
+    mainPaper.style.width = (mobile ? 440 : mix(467, 468, lift)) + "px"
+    mainPaper.style.height = mix(149, mobile ? 610 : 571, lift) + "px"
     mainPaper.style.transform = "rotate(" + 2 * lift + "deg)"
     $(".note-art").style.opacity = String(1 - lift)
     paperCopy.style.opacity = String(ease(range(lift, 0.42, 1)))
@@ -465,7 +471,7 @@
       el.style.visibility = v === 0 ? "hidden" : "visible"
       el.style.transform =
         "translate(" +
-        dx * v +
+        (mobile ? dx * .25 : dx) * v +
         "px," +
         mix(900, 0, v) +
         "px) rotate(" +
@@ -569,9 +575,9 @@
       f.style.setProperty("--spine-width", spine + "px")
       f.style.setProperty("--open", openness)
       const detail = $(".folder-detail", f)
-      detail.style.opacity = String(openness > 0 ? 1 : 0)
+      detail.style.opacity = String(mobile ? (i === index ? 1 : 0) : (openness > 0 ? 1 : 0))
       const sheet = $(".folder-sheet", f)
-      sheet.style.opacity = String(ease(range(openness, 0.85, 0.98)))
+      sheet.style.opacity = String(mobile ? (i === index ? 1 : 0) : ease(range(openness, 0.85, 0.98)))
     })
   }
   const timelines = new Map([
@@ -619,7 +625,11 @@
     },
     { passive: true }
   )
-  window.addEventListener("resize", resize, { passive: true })
+  let resizeTimer
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer)
+    resizeTimer = setTimeout(resize, 120)
+  }, { passive: true })
   resize()
   if (
     !reduced &&
@@ -628,7 +638,7 @@
     window.ScrollSmoother
   ) {
     gsap.registerPlugin(ScrollTrigger, ScrollSmoother)
-    if (ScrollTrigger.isTouch !== 1) {
+    if (!mobile && ScrollTrigger.isTouch !== 1) {
       try {
         root.classList.add("smoothing")
         smoother = ScrollSmoother.create({
