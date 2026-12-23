@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "Arial Narrow";
+  src: url("assets/arialnarrow.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 :root {
   --dark: #333;
   --deep: #292929;
