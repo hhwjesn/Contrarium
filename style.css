@@ -2413,9 +2413,9 @@ html.mobile-layout :is(.hero, .cases, .archive).canvas {
   top: 50%;
   width: var(--stack-width, 356px);
   height: var(--stack-height, 347px);
-  transform: translate(-50%, calc(-50% + var(--stack-shift, 0px)));
+  transform: translate(-50%, calc(-50% + var(--stack-shift, 0px))) rotate(var(--stack-angle, 0deg));
   z-index: var(--stack-z, 1);
-  opacity: var(--stack-opacity, 0);
+  opacity: 1;
   visibility: hidden;
   pointer-events: none;
   border-color: var(--light);
@@ -2424,17 +2424,12 @@ html.mobile-layout :is(.hero, .cases, .archive).canvas {
   transition: none;
 }
 .mobile-layout .case-card.mobile-visible { visibility: visible; }
-.mobile-layout .case-card.mobile-current {
-  pointer-events: auto;
+.mobile-layout .case-card.mobile-current { pointer-events: auto; }
+.mobile-layout .case-card.mobile-front {
+  background: linear-gradient(105deg, #51f8da, var(--green) 31%, #6046cc);
   color: var(--dark);
 }
-.mobile-layout .case-card::before {
-  inset: 59% 0 0;
-  background: linear-gradient(105deg, #51f8da, var(--green) 31%, #6046cc);
-  opacity: 0;
-}
-.mobile-layout .case-card.mobile-current::before { opacity: 1; }
-.mobile-layout .case-card:not(.mobile-current)::before { opacity: 0; }
+.mobile-layout .case-card::before { display: none; }
 .mobile-layout .case-cover { height: 59%; }
 .mobile-layout .case-cover.has-photo img {
   filter: grayscale(1);
@@ -2446,8 +2441,8 @@ html.mobile-layout :is(.hero, .cases, .archive).canvas {
 .mobile-layout .case-copy { padding: 21px 16px 14px; }
 .mobile-layout .case-copy small { font-size: 24px; line-height: 1.1; color: inherit; }
 .mobile-layout .case-copy h3 { font-size: 24px; line-height: 1.12; margin-top: 15px; }
-.mobile-layout .case-card.mobile-current .case-copy { padding-top: 16px; }
-.mobile-layout .case-card.mobile-current .case-copy h3 { margin-top: 10px; }
+.mobile-layout .case-card.mobile-front .case-copy { padding-top: 16px; }
+.mobile-layout .case-card.mobile-front .case-copy h3 { margin-top: 10px; }
 .mobile-layout .case-nav { display: none; }
 
 /* Горизонтальные корешки; раскрытый лист заменяет корешок на его месте. */
@@ -2569,7 +2564,7 @@ html.mobile-layout :is(.hero, .cases, .archive).canvas {
 }
 .mobile-break { display: none; }
 .mobile-layout .mobile-break { display: inline; }
-.mobile-layout .case-card.mobile-current.long-title .case-copy { padding-top: 12px; }
-.mobile-layout .case-card.mobile-current.long-title h3 { font-size: 21px; line-height: 1.08; margin-top: 7px; }
+.mobile-layout .case-card.mobile-front.long-title .case-copy { padding-top: 12px; }
+.mobile-layout .case-card.mobile-front.long-title h3 { font-size: 21px; line-height: 1.08; margin-top: 7px; }
 .mobile-layout .case-card:nth-child(n) .case-cover.has-photo { background: #b6dadd; }
 .mobile-layout .case-cover.has-photo img { mix-blend-mode: multiply; }

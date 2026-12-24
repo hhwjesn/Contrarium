@@ -441,12 +441,14 @@
       jump(cases, next / (caseCards.length - 1))
     })
   })
-  // On phones, the normal vertical page scroll turns the stacked cards.
+  // Мобильная стопка: верхняя карточка уходит за нижний край, следующая остаётся под ней.
   function renderCases(p) {
     if (mobile) {
       cards.style.transform = "none"
       const lastIndex = caseCards.length - 1,
-        pos = clamp(p) * lastIndex
+        pos = clamp(p) * lastIndex,
+        designHeight = parseFloat(root.style.getPropertyValue("--mobile-height")) || 852,
+        exitDistance = designHeight / 2 + Math.hypot(356, 347) / 2 + 20
       mobileCaseIndex = Math.round(pos)
       caseCards.forEach((card, i) => {
         let d = i - pos
@@ -457,15 +459,19 @@
           layer = Math.min(2, Math.floor(depth)),
           t = clamp(depth - layer),
           widths = [356, 322, 270, 240],
-          heights = [347, 473, 552, 590],
-          opacity = outgoing ? 1 + d : (depth > 2 ? 1 - (depth - 2) : 1 - depth * .13),
+          heights = [347, 473, 552, 473],
+          travel = outgoing ? clamp(-d) : 0,
+          slide = ease(travel),
           active = i === mobileCaseIndex
         card.style.setProperty("--stack-width", mix(widths[layer], widths[layer + 1], t) + "px")
         card.style.setProperty("--stack-height", mix(heights[layer], heights[layer + 1], t) + "px")
-        card.style.setProperty("--stack-shift", (outgoing ? d * 310 : 0) + "px")
-        card.style.setProperty("--stack-opacity", String(clamp(opacity)))
+        // Перемещение строго вниз; наклон имитирует сбрасывание листа из стопки.
+        card.style.setProperty("--stack-shift", exitDistance * slide + "px")
+        card.style.setProperty("--stack-angle", (reduced ? 0 : -12 * Math.sin(travel * Math.PI * .72)) + "deg")
         card.style.setProperty("--stack-z", String(20 - Math.floor(depth * 5) + (outgoing ? 1 : 0)))
         card.classList.toggle("mobile-current", active)
+        // Старый лист сохраняет свою заливку до полного выхода с экрана.
+        card.classList.toggle("mobile-front", d > -1 && d < 1)
         card.classList.toggle("mobile-visible", d > -1 && d < 3)
         card.tabIndex = active ? 0 : -1
         if (!active && document.activeElement === card) caseCards[mobileCaseIndex].focus({preventScroll:true})
