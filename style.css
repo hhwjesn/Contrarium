@@ -2197,9 +2197,9 @@ footer.footer-simple {
 .case-card:focus-within .case-cover.has-photo img {
   filter: grayscale(0);
 }
-/* В цвете показываем оригинал, без наложения оттенка */
+/* Цветовой градиент на фотографии при наведении. */
 .case-cover.has-photo::after {
-  display: none;
+  z-index: 1;
 }
 .case-copy {
   padding: 8px 16px 10px;
@@ -2567,3 +2567,10 @@ html.mobile-layout :is(.hero, .cases, .archive).canvas {
 .mobile-layout .case-card.long-title h3 { font-size: 21px; line-height: 1.08; margin-top: 7px; }
 .mobile-layout .case-card:nth-child(n) .case-cover.has-photo { background: #b6dadd; }
 .mobile-layout .case-cover.has-photo img { mix-blend-mode: multiply; }
+
+/* В мобильной стопке подсветка обложки разрешена только центральной карточке. */
+.mobile-layout .case-card .case-cover.has-photo::after { opacity: 0; }
+.mobile-layout .case-card.mobile-front:focus-visible .case-cover.has-photo::after { opacity: .9; }
+@media (hover: hover) {
+  .mobile-layout .case-card.mobile-front:hover .case-cover.has-photo::after { opacity: .9; }
+}

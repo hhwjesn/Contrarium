@@ -350,47 +350,47 @@
     [
         "01",
         "Создайте себе прибавочную стоимость: перестаньте делегировать мышление",
-        "https://dzen.ru/a/aynEmcVUt1KH6SoV"
+        "https://dzen.ru/a/ath95jGOnjkU8ZzI"
     ],
     [
         "02",
         "Информационный пузырь: вам не запрещают думать, вам просто не показывают, о чём думать",
-        "https://dzen.ru/a/ayhNOvMoqnY25xId"
+        "https://dzen.ru/a/atkRxAjavwEFAieK"
     ],
     [
         "03",
         "Как вычислить рептилоида: чек-лист из 7 признаков",
-        "https://dzen.ru/a/ayhJWwhDUWdkz6Xm"
+        "https://dzen.ru/a/atog-UDDrQ5_each"
     ],
     [
         "04",
         "А вы когда-нибудь задумывались, что будет с человеком если он узнает ВСЁ?",
-        "https://dzen.ru/a/ayhDxd8YyEl9iHjv"
+        "https://dzen.ru/b/atqRS-k2jUotGz_8"
     ],
     [
         "05",
         "В пустыне запустили лазерные станции, которые ищут сигналы инопланетян",
-        "https://dzen.ru/a/avSA1ma0T2ZFlBKb"
+        "https://dzen.ru/a/at-kG5XnO2bSJ-ca"
     ],
     [
         "06",
         "НЛО с щупальцами замечено у военной базы США на Аляске",
-        "https://dzen.ru/a/at-kG5XnO2bSJ-ca"
+        "https://dzen.ru/a/avSA1ma0T2ZFlBKb"
     ],
     [
         "07",
         "Теория про птиц-дронов оказалась правдой",
-        "https://dzen.ru/a/atog-UDDrQ5_each"
+        "https://dzen.ru/a/ayhJWwhDUWdkz6Xm"
     ],
     [
         "08",
         "Что на самом деле спрятано под аэропортом Денвера?",
-        "https://dzen.ru/a/atkRxAjavwEFAieK"
+        "https://dzen.ru/a/ayhNOvMoqnY25xId"
     ],
     [
         "09",
         "Нами управляют через 25-й кадр и экраны",
-        "https://dzen.ru/a/ath95jGOnjkU8ZzI"
+        "https://dzen.ru/a/aynEmcVUt1KH6SoV"
     ]
 ]
   const cards = $("#cards"),
