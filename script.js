@@ -42,12 +42,17 @@
       s = Math.min(w / base, h / 800)
     mobile = base === 480
     root.classList.toggle("mobile-layout", mobile)
+    const mobileScale = Math.min(w / 414, h / 740)
+    root.style.setProperty("--mobile-scale", mobileScale)
+    root.style.setProperty("--mobile-x", (w - 414 * mobileScale) / 2 + "px")
+    root.style.setProperty("--mobile-height", h / mobileScale + "px")
+    syncMenuLayout()
     root.style.setProperty("--scale", s)
     root.style.setProperty("--cx", (w - base * s) / 2 + "px")
     root.style.setProperty("--cy", (h - 800 * s) / 2 + "px")
     root.style.setProperty("--vh", h + "px")
     sections.forEach((el) => {
-      el.style.height = h * (1 + (mobile && el.id === "cases" ? 4 : Number(el.dataset.length))) + "px"
+      el.style.height = h * (1 + (mobile && el.id === "cases" ? 7 : Number(el.dataset.length))) + "px"
     })
     alignPortalBeam()
     last.clear()
@@ -108,6 +113,31 @@
       return
     }
     setBlinds(!opened)
+  })
+  const menuToggle = $("#mobile-menu-toggle"),
+    mainNav = $("#main-nav"),
+    topbar = $(".topbar")
+  let menuOpen = false
+  function setMenu(open, restoreFocus = false) {
+    menuOpen = mobile && open
+    topbar.classList.toggle("menu-open", menuOpen)
+    menuToggle.setAttribute("aria-expanded", String(menuOpen))
+    menuToggle.setAttribute("aria-label", menuOpen ? "Закрыть меню" : "Открыть меню")
+    mainNav.inert = mobile && !menuOpen
+    if (restoreFocus && mobile) menuToggle.focus({ preventScroll: true })
+  }
+  function syncMenuLayout() {
+    setMenu(false)
+  }
+  menuToggle.addEventListener("click", () => setMenu(!menuOpen))
+  mainNav.addEventListener("click", (e) => {
+    if (e.target.closest("a")) setMenu(false)
+  })
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && menuOpen) setMenu(false, true)
+  })
+  document.addEventListener("pointerdown", (e) => {
+    if (menuOpen && !topbar.contains(e.target)) setMenu(false)
   })
   const intro = $("#intro"),
     phrases = $$(".intro-lines p")
@@ -373,6 +403,7 @@
     }
     const article = document.createElement("a")
     article.className = "case-card"
+    if (title.length > 72) article.classList.add("long-title")
     article.href = url
     article.target = "_blank"
     article.rel = "noopener noreferrer"
@@ -400,12 +431,55 @@
   caseButtons.forEach((btn, i) =>
     btn.addEventListener("click", () => jump(cases, i / 2))
   )
+  const caseCards = $$(".case-card", cards)
+  let mobileCaseIndex = 0
+  caseCards.forEach((card) => {
+    card.addEventListener("keydown", (e) => {
+      if (!mobile || !["ArrowUp", "ArrowDown"].includes(e.key)) return
+      e.preventDefault()
+      const next = clamp(mobileCaseIndex + (e.key === "ArrowDown" ? 1 : -1), 0, caseCards.length - 1)
+      jump(cases, next / (caseCards.length - 1))
+    })
+  })
+  // On phones, the normal vertical page scroll turns the stacked cards.
   function renderCases(p) {
-    const v = range(p, 0.04, 0.96)
-    cards.style.transform = "translate3d(" + -(mobile ? 3584 : 2824) * v + "px,0,0)"
-    caseButtons.forEach((btn, i) =>
-      btn.classList.toggle("active", i === Math.round(v * 2))
-    )
+    if (mobile) {
+      cards.style.transform = "none"
+      const lastIndex = caseCards.length - 1,
+        pos = clamp(p) * lastIndex
+      mobileCaseIndex = Math.round(pos)
+      caseCards.forEach((card, i) => {
+        let d = i - pos
+        // At the last card keep the next layers visible, without duplicating links.
+        if (d <= -1) d += caseCards.length
+        const outgoing = d < 0,
+          depth = clamp(d, 0, 3),
+          layer = Math.min(2, Math.floor(depth)),
+          t = clamp(depth - layer),
+          widths = [356, 322, 270, 240],
+          heights = [347, 473, 552, 590],
+          opacity = outgoing ? 1 + d : (depth > 2 ? 1 - (depth - 2) : 1 - depth * .13),
+          active = i === mobileCaseIndex
+        card.style.setProperty("--stack-width", mix(widths[layer], widths[layer + 1], t) + "px")
+        card.style.setProperty("--stack-height", mix(heights[layer], heights[layer + 1], t) + "px")
+        card.style.setProperty("--stack-shift", (outgoing ? d * 310 : 0) + "px")
+        card.style.setProperty("--stack-opacity", String(clamp(opacity)))
+        card.style.setProperty("--stack-z", String(20 - Math.floor(depth * 5) + (outgoing ? 1 : 0)))
+        card.classList.toggle("mobile-current", active)
+        card.classList.toggle("mobile-visible", d > -1 && d < 3)
+        card.tabIndex = active ? 0 : -1
+        if (!active && document.activeElement === card) caseCards[mobileCaseIndex].focus({preventScroll:true})
+      })
+    } else {
+      const v = range(p, 0.04, 0.96)
+      cards.style.transform = "translate3d(" + -2824 * v + "px,0,0)"
+      caseCards.forEach((card) => {
+        card.removeAttribute("tabindex")
+      })
+      caseButtons.forEach((btn, i) =>
+        btn.classList.toggle("active", i === Math.round(v * 2))
+      )
+    }
   }
   const evidence = $("#danger"),
     drawer = $("#drawer"),
@@ -575,9 +649,9 @@
       f.style.setProperty("--spine-width", spine + "px")
       f.style.setProperty("--open", openness)
       const detail = $(".folder-detail", f)
-      detail.style.opacity = String(mobile ? (i === index ? 1 : 0) : (openness > 0 ? 1 : 0))
+      detail.style.opacity = String(mobile ? ease(range(openness, .12, .75)) : (openness > 0 ? 1 : 0))
       const sheet = $(".folder-sheet", f)
-      sheet.style.opacity = String(mobile ? (i === index ? 1 : 0) : ease(range(openness, 0.85, 0.98)))
+      sheet.style.opacity = String(mobile ? ease(range(openness, .35, .9)) : ease(range(openness, 0.85, 0.98)))
     })
   }
   const timelines = new Map([
