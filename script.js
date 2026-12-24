@@ -431,29 +431,7 @@
   caseButtons.forEach((btn, i) =>
     btn.addEventListener("click", () => jump(cases, i / 2))
   )
-  const caseCards = $(".case-card", cards)
-  // Не подсвечиваем карточку, которая сама попала под неподвижный курсор при скролле.
-  let hoveredCard = null
-  function clearCardHover() {
-    hoveredCard?.classList.remove("is-hovered")
-    hoveredCard = null
-  }
-  cards.addEventListener("pointermove", (event) => {
-    if (event.pointerType !== "mouse" && event.pointerType !== "pen") return
-    const card = event.target.closest(".case-card")
-    if (!card || (mobile && !card.classList.contains("mobile-front"))) {
-      clearCardHover()
-      return
-    }
-    if (card === hoveredCard) return
-    clearCardHover()
-    hoveredCard = card
-    card.classList.add("is-hovered")
-  })
-  cards.addEventListener("pointerleave", clearCardHover)
-  cards.addEventListener("pointerdown", clearCardHover)
-  window.addEventListener("scroll", clearCardHover, { passive: true })
-  window.addEventListener("blur", clearCardHover)
+  const caseCards = $$(".case-card", cards)
   let mobileCaseIndex = 0
   caseCards.forEach((card) => {
     card.addEventListener("keydown", (e) => {

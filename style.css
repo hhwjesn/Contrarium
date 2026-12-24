@@ -1797,10 +1797,18 @@ dialog input[type="email"] {
   filter: grayscale(1);
   transition: filter 0.35s ease;
 }
-
-
-
-
+.case-card:nth-child(n):hover {
+  color: var(--dark);
+}
+.case-card:hover::before {
+  opacity: 1;
+}
+.case-card:hover .case-cover img {
+  filter: grayscale(0);
+}
+.case-card:nth-child(n):hover .case-cover svg {
+  color: var(--green);
+}
 /* Position the folders without resizing their neighbouring elements every frame. */
 .folder-shelf {
   display: block;
@@ -1991,9 +1999,20 @@ dialog input[type="email"] {
   pointer-events: none;
   transition: opacity 0.3s ease;
 }
-
-
-
+.case-card:hover .case-cover.has-photo::after {
+  opacity: 0.9;
+}
+.case-card:nth-child(n):hover .case-cover:not(.has-photo) {
+  background: linear-gradient(
+    150deg,
+    var(--light),
+    var(--green) 43%,
+    var(--purple) 140%
+  );
+}
+.case-card:nth-child(n):hover .case-cover:not(.has-photo) svg {
+  color: var(--dark);
+}
 .case-nav button:hover:after,
 .case-nav button:focus-visible:after {
   background: linear-gradient(90deg, var(--light), var(--green), var(--purple));
@@ -2167,7 +2186,9 @@ footer.footer-simple {
   filter: grayscale(1);
   transition: filter .35s ease;
 }
-
+.case-card:hover .case-cover.has-photo img {
+  filter: grayscale(0);
+}
 /* Цветовой градиент на фотографии при наведении. */
 .case-cover.has-photo::after {
   z-index: 1;
@@ -2536,44 +2557,11 @@ html.mobile-layout :is(.hero, .cases, .archive).canvas {
 .mobile-layout .mobile-break { display: inline; }
 .mobile-layout .case-card.long-title .case-copy { padding-top: 12px; }
 .mobile-layout .case-card.long-title h3 { font-size: 21px; line-height: 1.08; margin-top: 7px; }
-.mobile-layout .case-card:nth-child(n) .case-cover.has-photo { background: #b6dadd; }
-.mobile-layout .case-cover.has-photo img { mix-blend-mode: multiply; }
+.mobile-layout .case-card:nth-child(n) .case-cover.has-photo { background: var(--dark); }
+.mobile-layout .case-cover.has-photo img { mix-blend-mode: normal; }
 
 /* В мобильной стопке подсветка обложки разрешена только центральной карточке. */
 .mobile-layout .case-card .case-cover.has-photo::after { opacity: 0; }
 @media (hover: hover) {
-  .mobile-layout .case-card.mobile-front.is-hovered:hover .case-cover.has-photo::after { opacity: .9; }
-}
-
-/* Цвет только при реальном наведении; фокус ссылки после клика не окрашивает карточку. */
-@media (hover: hover) {
-  html:not(.mobile-layout) .case-card:nth-child(n).is-hovered:hover {
-    color: var(--dark);
-  }
-  html:not(.mobile-layout) .case-card.is-hovered:hover::before {
-    opacity: 1;
-  }
-  html:not(.mobile-layout) .case-card.is-hovered:hover .case-cover img {
-    filter: grayscale(0);
-  }
-  html:not(.mobile-layout) .case-card:nth-child(n).is-hovered:hover .case-cover svg {
-    color: var(--green);
-  }
-  html:not(.mobile-layout) .case-card.is-hovered:hover .case-cover.has-photo::after {
-    opacity: 0.9;
-  }
-  html:not(.mobile-layout) .case-card:nth-child(n).is-hovered:hover .case-cover:not(.has-photo) {
-    background: linear-gradient(
-      150deg,
-      var(--light),
-      var(--green) 43%,
-      var(--purple) 140%
-    );
-  }
-  html:not(.mobile-layout) .case-card:nth-child(n).is-hovered:hover .case-cover:not(.has-photo) svg {
-    color: var(--dark);
-  }
-  html:not(.mobile-layout) .case-card.is-hovered:hover .case-cover.has-photo img {
-    filter: grayscale(0);
-  }
+  .mobile-layout .case-card.mobile-front:hover .case-cover.has-photo::after { opacity: .9; }
 }
